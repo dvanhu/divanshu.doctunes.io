@@ -95,7 +95,7 @@ export default function Navbar() {
 
               {/* GitHub Link */}
               <a
-                href="https://github.com"
+                href="https://github.com/dvanhu/documentation-starter-kit"
                 target="_blank"
                 rel="noreferrer"
                 className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
