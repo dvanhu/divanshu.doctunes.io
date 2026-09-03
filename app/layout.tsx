@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      hi: "https://divanshu.doctunes.io/hi/",
-      fr: "https://divanshu.doctunes.io/fr/",
+      hi: "https://hi.divanshu.doctunes.io/",
+      fr: "https://fr.divanshu.doctunes.io/",
     },
   },
 };
@@ -46,14 +46,14 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
+        <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
         <script
           src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "7f5997d8-3996-4a43-b242-8da6058f139f",
+            "multilipi-key": "53b9e645-c1ae-4ae6-a230-2bae91cbc3bb",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
