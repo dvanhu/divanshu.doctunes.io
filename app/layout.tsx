@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -27,6 +28,14 @@ export const metadata: Metadata = {
     "doctunes",
     "typescript documentation",
   ],
+  alternates: {
+    canonical: "https://divanshu.doctunes.io/",
+    languages: {
+      "x-default": "https://divanshu.doctunes.io/",
+      hi: "https://divanshu.doctunes.io/hi/",
+      fr: "https://divanshu.doctunes.io/fr/",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -36,6 +45,22 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
+      <head>
+        <link rel="alternate" href="https://divanshu.doctunes.io/" hrefLang="x-default" />
+        <link rel="alternate" href="https://divanshu.doctunes.io/hi/" hrefLang="hi" />
+        <link rel="alternate" href="https://divanshu.doctunes.io/fr/" hrefLang="fr" />
+        <Script
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          strategy="beforeInteractive"
+          {...{
+            "multilipi-key": "48e47382-eca1-4436-ab57-b6663edfbddb",
+            mode: "auto",
+            "data-pos-x": "50",
+            "data-pos-y": "50",
+            crossOrigin: "anonymous",
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
         <Navbar />
         <main className="flex-grow">{children}</main>
@@ -44,3 +69,4 @@ export default function RootLayout({
     </html>
   );
 }
+
