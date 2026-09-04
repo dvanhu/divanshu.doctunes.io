@@ -31,8 +31,8 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      hi: "https://hi.divanshu.doctunes.io/",
-      fr: "https://fr.divanshu.doctunes.io/",
+      hi: "https://divanshu.doctunes.io/hi/",
+      fr: "https://divanshu.doctunes.io/fr/",
     },
   },
 };
@@ -46,14 +46,14 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
-        <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
         <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "f0cbd3de-785c-4ebe-9af5-37c8b3776585",
+            "multilipi-key": "2670f633-2d61-4f1c-aea1-5c68649bd434",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
