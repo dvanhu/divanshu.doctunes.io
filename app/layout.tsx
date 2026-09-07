@@ -29,11 +29,6 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
-    languages: {
-      "x-default": "https://divanshu.doctunes.io/",
-      hi: "https://hi.divanshu.doctunes.io/",
-      fr: "https://fr.divanshu.doctunes.io/",
-    },
   },
 };
 
