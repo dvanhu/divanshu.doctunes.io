@@ -48,7 +48,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "b3136f6e-2a3a-4626-bca1-652e4f96180c",
+            "translation-live-api-key": "8708f58a-11ff-4e1c-889a-c2558b07c4f3",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
