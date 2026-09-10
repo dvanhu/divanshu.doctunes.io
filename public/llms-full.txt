@@ -1,0 +1,29 @@
+# DocTunes Documentation Starter Kit — Full Context Specification
+> Complete context, documentation architecture, and developer reference for LLMs and AI Agents.
+
+## 1. Project Overview
+DocTunes Starter Kit is an enterprise-grade documentation template built on Next.js 15 App Router, React 19, Tailwind CSS, and Turbopack. It provides out-of-the-box support for:
+- Automated multi-language proxy middleware with 80+ language route patterns
+- Client-side translation integration via Multilipi script
+- Interactive playgrounds for API requests and code previews
+- Responsive dark-mode developer-focused UI
+
+## 2. All Routes & Pages
+- `/`: Landing page featuring installation instructions, key highlights, and feature breakdown.
+- `/docs`: Technical documentation covering getting started, CLI tools, configuration, and middleware setup.
+- `/playground`: Interactive developer environment for testing components and requests live.
+- `/pricing`: Transparent pricing tiers (Community, Pro, Enterprise).
+- `/showcase`: Gallery of real-world documentation hubs built with this starter.
+- `/starters`: Pre-configured starters (SaaS Docs, REST API Reference, Mobile SDK Hub).
+
+## 3. SEO & Multilingual URLs
+- Default (x-default / en): `https://divanshu.doctunes.io/`
+- French (fr): `https://fr.divanshu.doctunes.io/`
+- Hindi (hi): `https://hi.divanshu.doctunes.io/`
+- German (de): `https://de.divanshu.doctunes.io/`
+
+## 4. Robots & Discovery Files
+- Sitemap: `https://divanshu.doctunes.io/sitemap.xml`
+- Robots: `https://divanshu.doctunes.io/robots.txt`
+- LLM Manifest: `https://divanshu.doctunes.io/llms.txt`
+- LLM Full: `https://divanshu.doctunes.io/llms-full.txt`

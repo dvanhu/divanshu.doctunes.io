@@ -1,0 +1,25 @@
+# DocTunes Documentation Starter Kit
+> Next-generation, high-performance documentation platform starter kit powered by Next.js 15, Turbopack, and automated multi-language sub-proxy architecture.
+
+## Overview
+DocTunes Starter Kit provides developer documentation infrastructure with built-in internationalization, live code sandboxes, interactive API playgrounds, and dark-mode aesthetics.
+
+## Core Navigation & Endpoints
+- [Home](https://divanshu.doctunes.io/): Main portal, architecture breakdown, and quickstart commands.
+- [Documentation](https://divanshu.doctunes.io/docs): Full setup guide, configuration references, and middleware integration.
+- [Interactive Playground](https://divanshu.doctunes.io/playground): Live testing sandbox for API requests and component examples.
+- [Pricing & Plans](https://divanshu.doctunes.io/pricing): Open-source tiers, Pro team features, and Enterprise SLA packages.
+- [Showcase](https://divanshu.doctunes.io/showcase): Production hubs built with the starter kit.
+- [Starters & Templates](https://divanshu.doctunes.io/starters): Ready-to-deploy templates (SaaS Docs, API Hub, Design System).
+
+## Internationalization & Sub-Proxies
+The platform utilizes automatic edge proxy routing via Next.js middleware to serve localized content:
+- Default: `https://divanshu.doctunes.io/` (x-default / English)
+- French: `https://fr.divanshu.doctunes.io/`
+- Hindi: `https://hi.divanshu.doctunes.io/`
+- German: `https://de.divanshu.doctunes.io/`
+
+## Machine-Readable Resources
+- [Sitemap](https://divanshu.doctunes.io/sitemap.xml): Full XML sitemap with hreflang alternates.
+- [Robots](https://divanshu.doctunes.io/robots.txt): Crawl policies and sitemap index reference.
+- [LLMs Text](https://divanshu.doctunes.io/llms.txt): This manifest for Large Language Models and AI crawlers.

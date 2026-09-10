@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -14,10 +14,25 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#020617",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+  metadataBase: new URL("https://divanshu.doctunes.io"),
+  title: {
+    default: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    template: "%s | DocTunes Starter Kit",
+  },
   description:
     "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+  applicationName: "DocTunes Starter Kit",
+  authors: [{ name: "DocTunes Team", url: "https://divanshu.doctunes.io" }],
+  creator: "DocTunes",
+  publisher: "DocTunes",
   keywords: [
     "documentation starter kit",
     "next.js 15",
@@ -26,10 +41,74 @@ export const metadata: Metadata = {
     "multilipi",
     "doctunes",
     "typescript documentation",
+    "api documentation",
+    "interactive playground",
+    "multilingual documentation",
   ],
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
+    languages: {
+      "x-default": "https://divanshu.doctunes.io/",
+      fr: "https://fr.divanshu.doctunes.io/",
+      hi: "https://hi.divanshu.doctunes.io/",
+      de: "https://de.divanshu.doctunes.io/",
+    },
   },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    alternateLocale: ["fr_FR", "hi_IN", "de_DE"],
+    url: "https://divanshu.doctunes.io/",
+    siteName: "DocTunes Starter Kit",
+    title: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    description:
+      "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    description:
+      "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+    creator: "@doctunes",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://divanshu.doctunes.io/#website",
+      url: "https://divanshu.doctunes.io/",
+      name: "DocTunes Starter Kit",
+      description:
+        "Modern high-performance documentation starter kit with automated multi-language proxy middleware.",
+      inLanguage: ["en", "fr", "hi", "de"],
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://divanshu.doctunes.io/#software",
+      name: "DocTunes Starter Kit",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "All",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -41,14 +120,19 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
         <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
+        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
+        <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
         <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <script
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "8708f58a-11ff-4e1c-889a-c2558b07c4f3",
+            "multilipi-key": "10bbaba8-7ec2-428a-bf35-2ea70fb91eeb",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
