@@ -120,19 +120,19 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
         <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
+        <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
         <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "d67003b6-cb62-4642-b19d-4a914a0fd080",
+            "translation-live-api-key": "d67003b6-cb62-4642-b19d-4a914a0fd080",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
