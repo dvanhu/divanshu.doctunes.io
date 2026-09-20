@@ -132,7 +132,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "10bbaba8-7ec2-428a-bf35-2ea70fb91eeb",
+            "multilipi-key": "d67003b6-cb62-4642-b19d-4a914a0fd080",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
