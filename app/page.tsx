@@ -23,10 +23,15 @@ import {
   Shield,
   Star,
   Swords,
+  Film,
+  Volume2,
+  Tv,
 } from "lucide-react";
 import CodeBlock from "@/components/CodeBlock";
 import { HERO_ROSTER, Hero } from "@/components/HeroData";
 import {
+  MarvelLogo,
+  DcLogo,
   ArcReactorIcon,
   BatSignalIcon,
   SupermanShieldIcon,
@@ -34,18 +39,115 @@ import {
   FlashLightningIcon,
   DoomMaskIcon,
   ThorMjolnirIcon,
+  SpiderManMaskIcon,
 } from "@/components/HeroBadges";
 
 export default function HomePage() {
   const [copiedInstall, setCopiedInstall] = useState(false);
+  const [selectedUniverse, setSelectedUniverse] = useState<"All" | "Marvel" | "DC" | "Cosmic">("All");
   const [selectedHero, setSelectedHero] = useState<Hero>(HERO_ROSTER[0]);
   const [activeTab, setActiveTab] = useState<"stark" | "wayne" | "sitemap">("stark");
+  const [speakingHeroId, setSpeakingHeroId] = useState<string | null>(null);
 
   const copyCommand = () => {
     navigator.clipboard.writeText("npx create-doctunes-app@latest my-hero-docs");
     setCopiedInstall(true);
     setTimeout(() => setCopiedInstall(false), 2000);
   };
+
+  const playHeroQuote = (hero: Hero) => {
+    setSpeakingHeroId(hero.id);
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(hero.quote);
+      utterance.pitch = hero.universe === "Marvel" ? 0.95 : 0.85;
+      utterance.rate = 0.95;
+      utterance.onend = () => setSpeakingHeroId(null);
+      utterance.onerror = () => setSpeakingHeroId(null);
+      window.speechSynthesis.speak(utterance);
+    } else {
+      setTimeout(() => setSpeakingHeroId(null), 1500);
+    }
+  };
+
+  const filteredHeroes = HERO_ROSTER.filter(
+    (h) => selectedUniverse === "All" || h.universe === selectedUniverse || (selectedUniverse === "Cosmic" && h.id === "doctor-doom")
+  );
+
+  const featuredPosters = [
+    {
+      id: "doomsday",
+      title: "AVENGERS: DOOMSDAY",
+      universe: "Marvel",
+      badge: "MARVEL STUDIOS • 2026",
+      tagline: "Robert Downey Jr. as Victor Von Doom. The Multiverse will collapse.",
+      buttonText: "EXPLORE DOOMSDAY SPECS",
+      link: "/docs/quickstart",
+      gradient: "from-emerald-950 via-slate-900 to-black",
+      borderColor: "border-emerald-500/50 hover:border-emerald-400",
+      icon: "👑",
+    },
+    {
+      id: "batman-day",
+      title: "BATMAN DAY: CAPED CRUSADER",
+      universe: "DC",
+      badge: "DC COMICS • OFFICIAL",
+      tagline: "A day for all Batman fans. The Dark Knight's legendary Gotham archives.",
+      buttonText: "CHECK OUT READING GUIDE",
+      link: "/docs/architecture",
+      gradient: "from-amber-950/80 via-slate-900 to-black",
+      borderColor: "border-amber-500/50 hover:border-amber-400",
+      icon: "🦇",
+    },
+    {
+      id: "spiderman",
+      title: "SPIDER-MAN: BRAND NEW DAY",
+      universe: "Marvel",
+      badge: "MARVEL STUDIOS • CINEMATIC",
+      tagline: "Swinging through the multiverse. With great power comes great responsibility.",
+      buttonText: "VIEW SPIDER ARSENAL",
+      link: "/showcase",
+      gradient: "from-red-950/80 via-slate-900 to-black",
+      borderColor: "border-red-500/50 hover:border-red-400",
+      icon: "🕷️",
+    },
+    {
+      id: "superman",
+      title: "SUPERMAN: MAN OF TOMORROW",
+      universe: "DC",
+      badge: "DC STUDIOS • CANON",
+      tagline: "Look up in the sky! Truth, Justice, and a Better Tomorrow.",
+      buttonText: "KRYPTONIAN ARCHIVES",
+      link: "/docs",
+      gradient: "from-blue-950/80 via-slate-900 to-black",
+      borderColor: "border-blue-500/50 hover:border-blue-400",
+      icon: "🦸‍♂️",
+    },
+    {
+      id: "deadpool-wolverine",
+      title: "DEADPOOL & WOLVERINE",
+      universe: "Marvel",
+      badge: "MARVEL STUDIOS • RATED R",
+      tagline: "Maximum effort across all timelines and cinematic universes.",
+      buttonText: "DANGER ROOM ARENA",
+      link: "/playground",
+      gradient: "from-rose-950/80 via-amber-950/50 to-black",
+      borderColor: "border-rose-500/50 hover:border-amber-400",
+      icon: "⚔️",
+    },
+    {
+      id: "lanterns",
+      title: "LANTERNS: GREEN LANTERN CORPS",
+      universe: "DC",
+      badge: "DC STUDIOS • HBO MAX",
+      tagline: "In brightest day, in blackest night, no evil shall escape our sight.",
+      buttonText: "CORPS PROTOCOLS",
+      link: "/starters",
+      gradient: "from-green-950/80 via-slate-900 to-black",
+      borderColor: "border-green-500/50 hover:border-green-400",
+      icon: "🟢",
+    },
+  ];
 
   const codeSnippets = {
     stark: `// ⚡ STARK INDUSTRIES QUANTUM STATIC COMPILER
@@ -109,61 +211,117 @@ export default nextConfig;`,
 
   return (
     <div className="relative overflow-hidden transition-colors">
-      {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24">
-        {/* Multiverse Banner Header */}
-        <div className="text-center max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-500/50 text-amber-300 font-extrabold text-xs shadow-lg shadow-amber-500/10">
-            <span className="marvel-badge">MARVEL</span>
-            <span className="text-white font-black">✕</span>
-            <span className="dc-badge">DC</span>
-            <span className="text-slate-400">•</span>
-            <span>OFFICIAL MULTIVERSE COLLABORATION</span>
-            <span className="text-slate-400">•</span>
-            <span className="text-emerald-400 font-black">AVENGERS: DOOMSDAY 2026</span>
+      {/* 1. HERO SPLIT SECTION (DC.COM × MARVEL.COM COLLABORATION BANNER) */}
+      <section className="relative w-full border-b border-slate-800 bg-[#060812]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+          {/* Main Dual Crossover Header Badge */}
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-slate-900/90 border border-slate-700 shadow-2xl">
+              <MarvelLogo className="h-6" />
+              <span className="text-amber-400 font-black text-xs">✕</span>
+              <DcLogo className="h-6" />
+              <span className="text-slate-500">•</span>
+              <span className="text-white font-black text-xs uppercase tracking-widest">
+                OFFICIAL MULTIVERSE COLLABORATION
+              </span>
+            </div>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05]">
-            The Ultimate{" "}
-            <span className="bg-gradient-to-r from-red-500 via-amber-400 to-blue-500 bg-clip-text text-transparent">
-              Superhero Static Docs
-            </span>{" "}
-            Platform.
-          </h1>
+          {/* Hero Banner Showcase (Split Graphic Inspired by user's reference images) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* Left Box: DC COMICS & BATMAN DAY SPOTLIGHT */}
+            <div className="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#1a1408] via-[#0f1422] to-black border-2 border-amber-500/40 shadow-2xl flex flex-col justify-between overflow-hidden group">
+              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <BatSignalIcon className="w-64 h-64 text-amber-400" />
+              </div>
 
-          <p className="text-base sm:text-xl text-slate-300 font-medium max-w-3xl mx-auto leading-relaxed">
-            Engineered with Stark Tech and Wayne Enterprises precision. 20 pre-rendered static pages, legendary superhero dialogues, and zero server downtime.
-          </p>
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center gap-2">
+                  <DcLogo className="h-6" />
+                  <span className="text-xs font-black tracking-widest text-amber-400 uppercase">
+                    BATMAN DAY • DC UNIVERSE
+                  </span>
+                </div>
 
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <Link
-              href="/docs/quickstart"
-              className="px-6 py-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-black text-sm shadow-xl shadow-red-600/30 hover:scale-105 transition-all flex items-center gap-2 w-full sm:w-auto justify-center"
-            >
-              <Zap className="w-4 h-4 text-amber-200 fill-amber-200" />
-              <span>Suit Up with Quickstart 🚀</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+                <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-none" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+                  A DAY FOR ALL <br />
+                  <span className="text-amber-400">BATMAN FANS</span>
+                </h1>
 
-            <Link
-              href="/playground"
-              className="px-6 py-4 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 hover:border-amber-400 font-extrabold text-sm shadow-lg transition-all flex items-center gap-2 w-full sm:w-auto justify-center"
-            >
-              <Swords className="w-4 h-4 text-amber-400" />
-              <span>Danger Room Battle Arena ⚡</span>
-            </Link>
+                <p className="text-sm sm:text-base text-slate-300 font-medium max-w-md leading-relaxed">
+                  Whether you&apos;re a Wednesday comic warrior, a fan of the films, or someone new to the Caped Crusader, there&apos;s a Batman comic and static doc guide for you.
+                </p>
+              </div>
+
+              <div className="relative z-10 pt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/docs/architecture"
+                  className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-200 text-slate-950 font-black text-xs uppercase tracking-wider shadow-xl transition-all flex items-center gap-2"
+                >
+                  <span>CHECK OUT OUR READING GUIDE</span>
+                  <ArrowRight className="w-4 h-4 text-slate-950" />
+                </Link>
+                <Link
+                  href="/docs"
+                  className="px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-extrabold text-xs uppercase tracking-wider transition-all"
+                >
+                  <span>GOTHAM ARCHIVES</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Box: MARVEL STUDIOS & AVENGERS DOOMSDAY SPOTLIGHT */}
+            <div className="relative rounded-3xl p-6 sm:p-10 bg-gradient-to-br from-[#1a0808] via-[#0a1020] to-black border-2 border-red-500/40 shadow-2xl flex flex-col justify-between overflow-hidden group">
+              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <SpiderManMaskIcon className="w-64 h-64 text-red-500" />
+              </div>
+
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center gap-2">
+                  <MarvelLogo className="h-6" />
+                  <span className="text-xs font-black tracking-widest text-red-400 uppercase">
+                    MARVEL STUDIOS • MCU &amp; COMICS
+                  </span>
+                </div>
+
+                <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-none" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+                  JOURNEY INTO THE <br />
+                  <span className="text-red-500">MIGHTY MCU</span>
+                </h2>
+
+                <p className="text-sm sm:text-base text-slate-300 font-medium max-w-md leading-relaxed">
+                  Journey into the cosmic depths of the mighty Marvel Cinematic Universe! Featuring Doctor Doom in *Avengers: Doomsday* (2026) and Stark Industries static speed.
+                </p>
+              </div>
+
+              <div className="relative z-10 pt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/docs/quickstart"
+                  className="px-6 py-3.5 rounded-2xl bg-[#e62429] hover:bg-red-700 text-white font-black text-xs uppercase tracking-wider shadow-xl shadow-red-600/30 transition-all flex items-center gap-2"
+                >
+                  <Zap className="w-4 h-4 text-amber-200 fill-amber-200" />
+                  <span>STREAM MCU GUIDES</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/starters"
+                  className="px-5 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-extrabold text-xs uppercase tracking-wider transition-all"
+                >
+                  <span>HERO SUIT SCHEMATICS</span>
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* CLI Box */}
-          <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 max-w-lg mx-auto flex items-center justify-between gap-3 shadow-xl">
+          {/* Quick CLI Bar */}
+          <div className="mt-8 p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 max-w-xl mx-auto flex items-center justify-between gap-3 shadow-xl">
             <div className="flex items-center gap-2.5 truncate font-mono text-xs font-bold text-amber-300">
               <Terminal className="w-4 h-4 text-red-500 shrink-0" />
               <span className="truncate">npx create-doctunes-app@latest my-hero-docs</span>
             </div>
             <button
               onClick={copyCommand}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition-all cursor-pointer shrink-0"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-black text-white transition-all cursor-pointer shrink-0"
             >
               {copiedInstall ? "Copied! ⚡" : "Copy 📋"}
             </button>
@@ -171,31 +329,118 @@ export default nextConfig;`,
         </div>
       </section>
 
-      {/* Featured Avengers: Doomsday & Dark Knight Spotlight */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* 2. FEATURED CINEMATIC POSTERS & COMIC CARDS (Recreating marvel.com/movies & dc.com carousels) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Film className="w-4 h-4 text-red-500" />
+              <span className="text-xs font-black tracking-widest text-slate-400 uppercase">
+                CINEMATIC SLATE &amp; COMIC COLLECTIONS
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-black text-white uppercase" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+              FEATURED MOVIES &amp; HERO MANUALS
+            </h2>
+          </div>
+
+          {/* Universe Filter Tabs */}
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800">
+            {(["All", "Marvel", "DC", "Cosmic"] as const).map((uni) => (
+              <button
+                key={uni}
+                onClick={() => setSelectedUniverse(uni)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase transition-all cursor-pointer ${
+                  selectedUniverse === uni
+                    ? uni === "Marvel"
+                      ? "bg-red-600 text-white shadow"
+                      : uni === "DC"
+                      ? "bg-blue-600 text-white shadow"
+                      : uni === "Cosmic"
+                      ? "bg-emerald-600 text-white shadow"
+                      : "bg-amber-400 text-slate-950 shadow"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                {uni === "All" ? "⚡ ALL COLLAB" : uni}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Poster Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredPosters
+            .filter((p) => selectedUniverse === "All" || p.universe === selectedUniverse || (selectedUniverse === "Cosmic" && p.id === "doomsday"))
+            .map((poster) => (
+              <div
+                key={poster.id}
+                className={`p-6 rounded-3xl bg-gradient-to-b ${poster.gradient} border-2 ${poster.borderColor} shadow-xl flex flex-col justify-between transition-all hover:scale-[1.02]`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900/90 text-amber-300 border border-slate-700">
+                      {poster.badge}
+                    </span>
+                    <span className="text-3xl">{poster.icon}</span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight mb-2" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+                    {poster.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {poster.tagline}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-800/80">
+                  <Link
+                    href={poster.link}
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 font-black text-xs uppercase tracking-wider flex items-center justify-between transition-all group"
+                  >
+                    <span>{poster.buttonText}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+        </div>
+      </section>
+
+      {/* 3. HERO ROSTER, ICONIC QUOTES & SOUNDBOARD */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-slate-800">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Hero Selection Grid */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-                <Flame className="w-5 h-5 text-red-500" />
-                <span>Multiverse Hero Roster & Quotes</span>
-              </h2>
-              <span className="text-xs font-bold text-slate-400">Click a Hero to Inspect</span>
+              <div>
+                <span className="text-xs font-black tracking-widest text-red-500 uppercase">
+                  CHARACTER VAULT &amp; SOUNDBOARD
+                </span>
+                <h2 className="text-xl sm:text-3xl font-black text-white uppercase" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+                  MULTIVERSE HEROES &amp; FAMOUS DIALOGUES
+                </h2>
+              </div>
+              <span className="text-xs font-bold text-slate-400">Click to Play Quote 🎙️</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {HERO_ROSTER.map((hero) => {
+              {filteredHeroes.map((hero) => {
                 const isSelected = selectedHero.id === hero.id;
+                const isSpeaking = speakingHeroId === hero.id;
                 return (
                   <button
                     key={hero.id}
-                    onClick={() => setSelectedHero(hero)}
+                    onClick={() => {
+                      setSelectedHero(hero);
+                      playHeroQuote(hero);
+                    }}
                     className={`p-3 rounded-2xl border transition-all text-center flex flex-col items-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? "bg-slate-800 border-amber-400 shadow-lg shadow-amber-500/20 scale-105"
                         : "bg-slate-900/70 border-slate-800 hover:border-slate-600 hover:bg-slate-800/60"
-                    }`}
+                    } ${isSpeaking ? "ring-2 ring-red-500 animate-pulse" : ""}`}
                   >
                     <span className="text-3xl">{hero.avatar}</span>
                     <span className="text-xs font-extrabold text-white truncate max-w-full">
@@ -235,9 +480,18 @@ export default nextConfig;`,
                   </div>
                 </div>
 
-                <div className="text-right">
-                  <span className="text-[11px] uppercase tracking-wider text-amber-400 font-extrabold">Origin Canon</span>
-                  <p className="text-xs font-bold text-slate-300">{selectedHero.source}</p>
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => playHeroQuote(selectedHero)}
+                    className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs uppercase flex items-center gap-1.5 shadow-lg cursor-pointer"
+                  >
+                    <Volume2 className="w-4 h-4" />
+                    <span>Play Quote</span>
+                  </button>
+                  <div className="text-right hidden sm:block">
+                    <span className="text-[11px] uppercase tracking-wider text-amber-400 font-extrabold">Origin Canon</span>
+                    <p className="text-xs font-bold text-slate-300">{selectedHero.source}</p>
+                  </div>
                 </div>
               </div>
 
@@ -254,7 +508,7 @@ export default nextConfig;`,
               {/* Powers & Battle Stats */}
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Arsenal & Powers</h4>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Arsenal &amp; Powers</h4>
                   <div className="flex flex-wrap gap-1.5">
                     {selectedHero.powers.map((p) => (
                       <span key={p} className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-900 border border-slate-700 text-slate-200">
@@ -356,7 +610,7 @@ export default nextConfig;`,
         </div>
       </section>
 
-      {/* 20 Multiverse Pages Directory Section */}
+      {/* 4. ALL 20 MULTIVERSE PAGES DIRECTORY SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
@@ -364,8 +618,8 @@ export default nextConfig;`,
               <Shield className="w-3.5 h-3.5" />
               <span>Full Multiverse Sitemap Index</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
-              All 20 Pre-Rendered Superhero Pages
+            <h2 className="text-2xl sm:text-4xl font-black text-white uppercase" style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+              ALL 20 PRE-RENDERED SUPERHERO PAGES
             </h2>
           </div>
           <a

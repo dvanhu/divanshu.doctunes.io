@@ -1,5 +1,21 @@
 import React from "react";
 
+export function MarvelLogo({ className = "h-7" }: { className?: string }) {
+  return (
+    <div className={`inline-flex items-center justify-center bg-[#e62429] px-2.5 py-1 text-white font-black tracking-tighter uppercase select-none rounded-[2px] shadow-md ${className}`} style={{ fontFamily: "Impact, 'Arial Black', sans-serif" }}>
+      <span className="text-sm tracking-wider font-extrabold leading-none">MARVEL</span>
+    </div>
+  );
+}
+
+export function DcLogo({ className = "h-7" }: { className?: string }) {
+  return (
+    <div className={`inline-flex items-center justify-center bg-[#004f9f] text-white font-black rounded-full w-8 h-8 border-2 border-white/80 shadow-md select-none ${className}`} style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+      <span className="text-xs font-black tracking-normal leading-none">DC</span>
+    </div>
+  );
+}
+
 export function ArcReactorIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -45,6 +61,15 @@ export function FlashLightningIcon({ className = "w-6 h-6" }: { className?: stri
     <svg className={className} viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="10" stroke="#dc2626" strokeWidth="2.5" fill="#ffffff" />
       <polygon points="13,3 6,13 12,13 11,21 18,11 12,11" fill="#facc15" stroke="#b45309" strokeWidth="1" />
+    </svg>
+  );
+}
+
+export function SpiderManMaskIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none">
+      <ellipse cx="12" cy="12" rx="9" ry="11" fill="#dc2626" stroke="#991b1b" strokeWidth="1.5" />
+      <path d="M7 10c1.5-1 3.5-1 4.5 1 0-2 2-3 4-2-1 3-3 5-4.5 5S7.5 13 7 10z" fill="#ffffff" stroke="#1e293b" strokeWidth="1.5" />
     </svg>
   );
 }
