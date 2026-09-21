@@ -16,7 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#e62429",
   width: "device-width",
   initialScale: 1,
 };
@@ -24,24 +24,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://divanshu.doctunes.io"),
   title: {
-    default: "DocTunes Starter Kit — 100% Static Documentation Platform",
-    template: "%s | DocTunes Starter Kit",
+    default: "Marvel × DC Multiverse — Official Collaboration Platform",
+    template: "%s | Marvel × DC Multiverse",
   },
   description:
-    "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
-  applicationName: "DocTunes Starter Kit",
-  authors: [{ name: "DocTunes Team", url: "https://divanshu.doctunes.io" }],
-  creator: "DocTunes",
-  publisher: "DocTunes",
+    "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
+  applicationName: "Marvel × DC Multiverse",
+  authors: [{ name: "Multiverse Initiative", url: "https://divanshu.doctunes.io" }],
+  creator: "Marvel × DC",
+  publisher: "Marvel × DC",
   keywords: [
+    "marvel dc collab",
+    "batman reading guide",
+    "avengers doomsday",
     "static documentation starter kit",
     "next.js static export",
     "developer platform",
-    "static docs",
-    "doctunes",
-    "typescript documentation",
-    "api documentation",
-    "interactive playground",
     "sitemap xml",
   ],
   alternates: {
@@ -58,17 +56,17 @@ export const metadata: Metadata = {
     locale: "en_US",
     alternateLocale: ["fr_FR", "hi_IN", "de_DE"],
     url: "https://divanshu.doctunes.io/",
-    siteName: "DocTunes Starter Kit",
-    title: "DocTunes Starter Kit — 100% Static Documentation Platform",
+    siteName: "Marvel × DC Multiverse",
+    title: "Marvel × DC Multiverse — Official Collaboration Platform",
     description:
-      "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
+      "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DocTunes Starter Kit — 100% Static Documentation Platform",
+    title: "Marvel × DC Multiverse — Official Collaboration Platform",
     description:
-      "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
-    creator: "@doctunes",
+      "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
+    creator: "@marvel_dc",
   },
   robots: {
     index: true,
@@ -90,15 +88,15 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://divanshu.doctunes.io/#website",
       url: "https://divanshu.doctunes.io/",
-      name: "DocTunes Starter Kit",
+      name: "Marvel × DC Multiverse Starter Kit",
       description:
-        "Modern high-performance 100% static documentation starter kit.",
+        "Official Marvel & DC Multiverse 100% static documentation starter kit.",
       inLanguage: ["en", "fr", "hi", "de"],
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://divanshu.doctunes.io/#software",
-      name: "DocTunes Starter Kit",
+      name: "Marvel × DC Multiverse Kit",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "All",
       offers: {
@@ -116,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
         <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
@@ -138,7 +136,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors">
+      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors">
         <ThemeProvider>
           <Navbar />
           <main className="flex-grow">{children}</main>
