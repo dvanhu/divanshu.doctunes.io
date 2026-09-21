@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -15,8 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
-  colorScheme: "dark",
+  themeColor: "#4f46e5",
   width: "device-width",
   initialScale: 1,
 };
@@ -24,26 +24,25 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://divanshu.doctunes.io"),
   title: {
-    default: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    default: "DocTunes Starter Kit — 100% Static Documentation Platform",
     template: "%s | DocTunes Starter Kit",
   },
   description:
-    "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+    "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
   applicationName: "DocTunes Starter Kit",
   authors: [{ name: "DocTunes Team", url: "https://divanshu.doctunes.io" }],
   creator: "DocTunes",
   publisher: "DocTunes",
   keywords: [
-    "documentation starter kit",
-    "next.js 15",
-    "multi-language sub-proxy",
+    "static documentation starter kit",
+    "next.js static export",
     "developer platform",
-    "multilipi",
+    "static docs",
     "doctunes",
     "typescript documentation",
     "api documentation",
     "interactive playground",
-    "multilingual documentation",
+    "sitemap xml",
   ],
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
@@ -60,15 +59,15 @@ export const metadata: Metadata = {
     alternateLocale: ["fr_FR", "hi_IN", "de_DE"],
     url: "https://divanshu.doctunes.io/",
     siteName: "DocTunes Starter Kit",
-    title: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    title: "DocTunes Starter Kit — 100% Static Documentation Platform",
     description:
-      "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+      "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DocTunes Starter Kit — Modern High-Performance Documentation Platform",
+    title: "DocTunes Starter Kit — 100% Static Documentation Platform",
     description:
-      "Next-generation documentation starter kit with automated multi-language proxy middleware, rich interactive playgrounds, API references, and dark-mode aesthetics.",
+      "Next-generation 100% static documentation starter kit with 20 pre-rendered pages, XML sitemap indexing, dual Light & Dark themes, and rich developer tools.",
     creator: "@doctunes",
   },
   robots: {
@@ -93,7 +92,7 @@ const jsonLd = {
       url: "https://divanshu.doctunes.io/",
       name: "DocTunes Starter Kit",
       description:
-        "Modern high-performance documentation starter kit with automated multi-language proxy middleware.",
+        "Modern high-performance 100% static documentation starter kit.",
       inLanguage: ["en", "fr", "hi", "de"],
     },
     {
@@ -117,32 +116,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark h-full`} suppressHydrationWarning>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
         <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
         <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
         <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
         <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "d67003b6-cb62-4642-b19d-4a914a0fd080",
+            "multilipi-key": "fb5ea624-d96b-4e98-a018-4784396bdf5d",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
           } as React.HTMLAttributes<HTMLScriptElement>)}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
-        <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors">
+        <ThemeProvider>
+          <Navbar />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
