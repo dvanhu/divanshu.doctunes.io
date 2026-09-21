@@ -18,7 +18,6 @@ import {
   Server,
   ChevronRight,
   Swords,
-  Flame,
   Shield,
   Zap,
 } from "lucide-react";
@@ -67,38 +66,38 @@ export default function PlaygroundPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 mb-6">
-        <Link href="/" className="hover:text-amber-400 transition-colors">
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-6">
+        <Link href="/" className="hover:text-blue-700 transition-colors">
           Multiverse Hub
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-white font-extrabold">Danger Room Battle Arena ⚡</span>
+        <span className="text-slate-900 font-extrabold">Danger Room Battle Arena ⚡</span>
       </div>
 
       {/* Header */}
       <div className="mb-10 space-y-3">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-red-500/50 text-red-400 font-extrabold text-xs">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-100 border border-red-200 text-red-600 font-extrabold text-xs">
           <Swords className="w-3.5 h-3.5" />
-          <span>Danger Room & Speed Force Simulator</span>
+          <span>Danger Room &amp; Speed Force Simulator</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-          Interactive Battle Arena & Dialogue Sandbox ⚡
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900">
+          Interactive Battle Arena &amp; Dialogue Sandbox ⚡
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 font-medium max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-600 font-medium max-w-3xl leading-relaxed">
           Inspect superhero combat quotes, trigger live dialogue soundboards, and simulate multilingual translation routing across the Multiverse.
         </p>
       </div>
 
       {/* Hero Quote Soundboard Bar */}
-      <div className="mb-10 p-6 rounded-3xl bg-slate-950 border border-slate-800 shadow-2xl">
+      <div className="mb-10 p-6 rounded-2xl bg-white border border-slate-200 shadow-md">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-black uppercase tracking-wider text-amber-400 flex items-center gap-2">
-            <Sparkles className="w-4 h-4" />
+          <h2 className="text-sm font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-amber-500" />
             <span>Superhero Iconic Dialogues Matrix</span>
           </h2>
-          <span className="text-xs font-bold text-slate-400">Click any hero to summon quote</span>
+          <span className="text-xs font-bold text-slate-500">Click any hero to summon quote</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4">
@@ -108,8 +107,8 @@ export default function PlaygroundPage() {
               onClick={() => setActiveHeroQuote(hero)}
               className={`p-2.5 rounded-xl border text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer ${
                 activeHeroQuote.id === hero.id
-                  ? "bg-slate-800 border-amber-400 text-white shadow-md shadow-amber-500/20"
-                  : "bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800"
+                  ? "bg-slate-900 border-slate-900 text-white shadow-sm"
+                  : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
               }`}
             >
               <span className="text-xl">{hero.avatar}</span>
@@ -119,49 +118,49 @@ export default function PlaygroundPage() {
         </div>
 
         {/* Selected Quote Banner */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-red-950/40 via-slate-900 to-blue-950/40 border border-slate-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="text-3xl">{activeHeroQuote.avatar}</span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-white">{activeHeroQuote.name}</span>
+                <span className="text-sm font-black text-slate-900">{activeHeroQuote.name}</span>
                 <span className={activeHeroQuote.badgeClass}>{activeHeroQuote.universe}</span>
               </div>
-              <p className="text-sm sm:text-base font-black text-amber-300 italic mt-0.5">
+              <p className="text-sm sm:text-base font-black text-slate-900 italic mt-0.5">
                 &ldquo;{activeHeroQuote.quote}&rdquo;
               </p>
             </div>
           </div>
-          <span className="text-xs font-bold text-slate-400 shrink-0">{activeHeroQuote.source}</span>
+          <span className="text-xs font-bold text-slate-600 shrink-0">{activeHeroQuote.source}</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Inputs */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="collab-card p-6 bg-slate-950/90 space-y-5">
-            <h2 className="text-base font-extrabold text-white flex items-center gap-2">
-              <Play className="w-4 h-4 text-amber-400" />
+          <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-md space-y-5">
+            <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <Play className="w-4 h-4 text-red-600" />
               <span>Route Dispatch Simulator</span>
             </h2>
 
             {/* Test Path Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold text-slate-300">
-                Incoming Path & Hero Query:
+              <label className="text-xs font-extrabold text-slate-700">
+                Incoming Path &amp; Hero Query:
               </label>
               <input
                 type="text"
                 value={testPath}
                 onChange={(e) => setTestPath(e.target.value)}
                 placeholder="/es-es/pricing?hero=batman"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs font-bold text-slate-900 focus:outline-none focus:border-red-500"
               />
             </div>
 
             {/* Host Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-extrabold text-slate-300">
+              <label className="text-xs font-extrabold text-slate-700">
                 X-Original-Host Header:
               </label>
               <input
@@ -169,13 +168,13 @@ export default function PlaygroundPage() {
                 value={customHost}
                 onChange={(e) => setCustomHost(e.target.value)}
                 placeholder="divanshu.doctunes.io"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs font-bold text-white focus:outline-none focus:border-amber-400"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-xs font-bold text-slate-900 focus:outline-none focus:border-red-500"
               />
             </div>
 
             {/* Presets */}
-            <div className="space-y-2 pt-2 border-t border-slate-800">
-              <span className="text-xs font-extrabold text-slate-400 block">
+            <div className="space-y-2 pt-2 border-t border-slate-100">
+              <span className="text-xs font-extrabold text-slate-500 block">
                 Multiverse Presets:
               </span>
               <div className="flex flex-wrap gap-2">
@@ -183,7 +182,7 @@ export default function PlaygroundPage() {
                   <button
                     key={preset.label}
                     onClick={() => setTestPath(preset.path)}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-all cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-all cursor-pointer"
                   >
                     {preset.label}
                   </button>
@@ -197,48 +196,46 @@ export default function PlaygroundPage() {
         <div className="lg:col-span-7 space-y-6">
           {/* Status Result Card */}
           <div
-            className={`collab-card p-6 space-y-3 ${
-              isMatch
-                ? "bg-gradient-to-r from-red-950/40 to-slate-950 border-red-500/40"
-                : "bg-gradient-to-r from-blue-950/40 to-slate-950 border-blue-500/40"
+            className={`p-6 rounded-2xl bg-white border shadow-md space-y-3 ${
+              isMatch ? "border-red-300" : "border-blue-300"
             }`}
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">{isMatch ? "🌐" : "⚡"}</span>
-                <h3 className="font-extrabold text-base text-white">
+                <h3 className="font-extrabold text-base text-slate-900">
                   {isMatch ? "Matched Multiverse Proxy Route" : "Direct Pre-Rendered Static Route"}
                 </h3>
               </div>
-              <span className="text-xs font-black px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-amber-300">
+              <span className="text-xs font-black px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-800">
                 {isMatch ? "Proxy Route" : "Static 200 OK"}
               </span>
             </div>
 
-            <p className="text-xs font-medium text-slate-300">
+            <p className="text-xs font-medium text-slate-600">
               {isMatch
                 ? "This route forwards to the multi-language sub-proxy translation gateway with origin headers."
                 : "This request resolves directly to pre-rendered HTML in the static out/ directory."}
             </p>
 
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs font-bold text-amber-300 break-all">
+            <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-900 break-all">
               <span className="text-slate-500 block text-[10px] mb-0.5">Target Destination:</span>
               {destinationUrl}
             </div>
           </div>
 
           {/* Generated cURL */}
-          <div className="collab-card p-6 bg-slate-950/90 space-y-3">
+          <div className="p-6 bg-white border border-slate-200 rounded-2xl shadow-md space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-amber-400" />
-                <h3 className="text-sm font-extrabold text-white">
+                <Terminal className="w-4 h-4 text-red-600" />
+                <h3 className="text-sm font-extrabold text-slate-900">
                   Generated cURL Command 🤖
                 </h3>
               </div>
               <button
                 onClick={handleCopyCurl}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold text-amber-300 flex items-center gap-1 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-extrabold text-slate-800 flex items-center gap-1 cursor-pointer"
               >
                 {copiedCurl ? "Copied! ⚡" : "Copy cURL 📋"}
               </button>

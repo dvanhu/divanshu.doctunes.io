@@ -11,7 +11,6 @@ import {
   Zap,
   ChevronRight,
   Shield,
-  Flame,
   Crown,
 } from "lucide-react";
 
@@ -43,7 +42,7 @@ export default function PricingPage() {
       monthlyPrice: 49,
       annualPrice: 39,
       badge: "AVENGER APPROVED 🌟",
-      badgeColor: "bg-red-600 text-white",
+      badgeColor: "bg-[#e62429] text-white",
       features: [
         "All 20 static pages & suit templates",
         "Automated multilingual translation proxy",
@@ -77,47 +76,47 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 mb-6">
-        <Link href="/" className="hover:text-amber-400 transition-colors">
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-6">
+        <Link href="/" className="hover:text-blue-700 transition-colors">
           Multiverse Hub
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-white font-extrabold">Hero Membership Ranks 💎</span>
+        <span className="text-slate-900 font-extrabold">Hero Membership Ranks 💎</span>
       </div>
 
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900 border border-amber-500/40 text-amber-300 font-extrabold text-xs">
-          <Crown className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-800 font-extrabold text-xs">
+          <Crown className="w-3.5 h-3.5 text-amber-500" />
           <span>Transparent Hero Pricing</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
-          Hero Membership & Armor Plans 🛡️
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900">
+          Hero Membership &amp; Armor Plans 🛡️
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
+        <p className="text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
           Open-source static documentation is 100% free forever. Upgrade to high-speed translation proxy tools when your traffic expands.
         </p>
 
         {/* Billing Switch */}
         <div className="pt-3 flex items-center justify-center gap-3">
-          <span className={`text-xs font-bold ${!annual ? "text-white" : "text-slate-400"}`}>
+          <span className={`text-xs font-bold ${!annual ? "text-slate-900" : "text-slate-500"}`}>
             Monthly Billing
           </span>
           <button
             onClick={() => setAnnual(!annual)}
-            className="w-14 h-7 rounded-full bg-slate-800 p-1 border border-slate-700 transition-colors relative cursor-pointer"
+            className="w-14 h-7 rounded-full bg-slate-200 p-1 border border-slate-300 transition-colors relative cursor-pointer"
           >
             <div
-              className={`w-4 h-4 rounded-full bg-gradient-to-r from-red-600 to-amber-500 transition-transform ${
+              className={`w-4 h-4 rounded-full bg-[#e62429] transition-transform ${
                 annual ? "translate-x-7" : "translate-x-0"
               }`}
             />
           </button>
-          <span className={`text-xs font-bold flex items-center gap-1.5 ${annual ? "text-white" : "text-slate-400"}`}>
+          <span className={`text-xs font-bold flex items-center gap-1.5 ${annual ? "text-slate-900" : "text-slate-500"}`}>
             Annual Billing
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-200">
               Save 20% ⚡
             </span>
           </span>
@@ -131,10 +130,10 @@ export default function PricingPage() {
           return (
             <div
               key={tier.name}
-              className={`collab-card p-8 flex flex-col justify-between ${
+              className={`p-8 rounded-2xl flex flex-col justify-between bg-white border ${
                 tier.popular
-                  ? "bg-slate-950/95 border-2 border-red-500 shadow-2xl shadow-red-600/20 lg:-translate-y-2"
-                  : "bg-slate-950/80 border-slate-800"
+                  ? "border-2 border-[#e62429] shadow-xl lg:-translate-y-2"
+                  : "border-slate-200 shadow-md"
               }`}
             >
               <div className="space-y-5">
@@ -145,36 +144,36 @@ export default function PricingPage() {
                 </div>
 
                 <div>
-                  <h3 className="text-2xl font-black text-white">{tier.name}</h3>
-                  <p className="text-xs font-medium text-slate-400 mt-1 leading-relaxed">
+                  <h3 className="text-2xl font-black text-slate-900">{tier.name}</h3>
+                  <p className="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
                     {tier.tagline}
                   </p>
                 </div>
 
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl sm:text-5xl font-black text-white">
+                  <span className="text-4xl sm:text-5xl font-black text-slate-900">
                     ${price}
                   </span>
-                  <span className="text-xs font-bold text-slate-400">/ month</span>
+                  <span className="text-xs font-bold text-slate-500">/ month</span>
                 </div>
 
-                <ul className="space-y-2.5 border-t border-slate-800 pt-5 text-xs font-bold text-slate-300">
+                <ul className="space-y-2.5 border-t border-slate-100 pt-5 text-xs font-bold text-slate-700">
                   {tier.features.map((f, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-black">✓</span>
+                      <span className="text-emerald-600 font-black">✓</span>
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-slate-800">
+              <div className="mt-8 pt-5 border-t border-slate-100">
                 <Link
                   href={tier.ctaLink}
-                  className={`w-full py-3.5 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold transition-all ${
+                  className={`w-full py-3.5 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all ${
                     tier.popular
-                      ? "bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white shadow-lg shadow-red-600/30"
-                      : "bg-slate-800 hover:bg-slate-700 text-white"
+                      ? "bg-[#e62429] hover:bg-red-700 text-white shadow-md"
+                      : "bg-slate-900 hover:bg-slate-800 text-white"
                   }`}
                 >
                   <span>{tier.ctaText}</span>
