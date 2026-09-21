@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --card-border: rgba(226, 232, 240, 0.8);
+  --background: #060913;
+  --foreground: #f8fafc;
+  --marvel-red: #e62429;
+  --dc-blue: #004f9f;
+  --gold-glow: #f59e0b;
 }
 
 .dark {
-  --background: #030712;
+  --background: #04060a;
   --foreground: #f8fafc;
-  --card-bg: rgba(15, 23, 42, 0.75);
-  --card-border: rgba(51, 65, 85, 0.6);
 }
 
 body {
@@ -19,7 +18,117 @@ body {
   color: var(--foreground);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(230, 36, 41, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(0, 79, 159, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    radial-gradient(#1e293b 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Premium Marvel vs DC Split Cards */
+.collab-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(16px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.collab-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 20px 40px -15px rgba(230, 36, 41, 0.3);
+}
+
+/* Marvel Hero Card Glow */
+.marvel-card {
+  background: linear-gradient(135deg, rgba(230, 36, 41, 0.1), rgba(15, 23, 42, 0.9));
+  border: 1.5px solid rgba(230, 36, 41, 0.4);
+  box-shadow: 0 0 25px -5px rgba(230, 36, 41, 0.25);
+}
+
+.marvel-card:hover {
+  border-color: #e62429;
+  box-shadow: 0 0 35px 0px rgba(230, 36, 41, 0.45);
+}
+
+/* DC Hero Card Glow */
+.dc-card {
+  background: linear-gradient(135deg, rgba(0, 79, 159, 0.12), rgba(15, 23, 42, 0.9));
+  border: 1.5px solid rgba(0, 119, 255, 0.4);
+  box-shadow: 0 0 25px -5px rgba(0, 119, 255, 0.25);
+}
+
+.dc-card:hover {
+  border-color: #38bdf8;
+  box-shadow: 0 0 35px 0px rgba(0, 119, 255, 0.45);
+}
+
+/* Avengers Doomsday / Doctor Doom Card */
+.doom-card {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.15), rgba(15, 23, 42, 0.95));
+  border: 1.5px solid rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 30px -5px rgba(16, 185, 129, 0.3);
+}
+
+.doom-card:hover {
+  border-color: #10b981;
+  box-shadow: 0 0 40px 0px rgba(16, 185, 129, 0.5);
+}
+
+/* Official Badges */
+.marvel-badge {
+  background: #e62429;
+  color: #ffffff;
+  font-family: Impact, sans-serif;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dc-badge {
+  background: #004f9f;
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  border: 1px solid #38bdf8;
+  display: inline-flex;
+  align-items: center;
+}
+
+.doom-badge {
+  background: #065f46;
+  color: #a7f3d0;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 0.25rem;
+  text-transform: uppercase;
+  border: 1px solid #10b981;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Dialogue Quote Box */
+.quote-box {
+  background: rgba(30, 41, 59, 0.7);
+  border-left: 4px solid #f59e0b;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  font-style: italic;
+  position: relative;
 }
 
 /* Custom glowing effects and scrollbars */
@@ -29,51 +138,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: #060913;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
+  background: #334155;
   border-radius: 4px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.glow-indigo {
-  box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.25);
-}
-
-.dark .glow-indigo {
-  box-shadow: 0 0 50px -10px rgba(99, 102, 241, 0.35);
-}
-
-.glow-cyan {
-  box-shadow: 0 0 50px -10px rgba(6, 182, 212, 0.25);
-}
-
-.dark .glow-cyan {
-  box-shadow: 0 0 50px -10px rgba(6, 182, 212, 0.35);
+  background: #e62429;
 }

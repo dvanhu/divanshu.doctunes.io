@@ -28,25 +28,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.6 },
   ];
 
-  const languages = ["fr", "hi", "de"];
-
-  return pages.map(({ path, changeFrequency, priority }) => {
-    const alternatesLanguages: Record<string, string> = {
-      "x-default": `${baseUrl}${path}`,
-    };
-
-    languages.forEach((lang) => {
-      alternatesLanguages[lang] = `https://${lang}.divanshu.doctunes.io${path}`;
-    });
-
-    return {
-      url: `${baseUrl}${path}`,
-      lastModified: new Date("2026-09-21T14:00:00.000Z"),
-      changeFrequency,
-      priority,
-      alternates: {
-        languages: alternatesLanguages,
-      },
-    };
-  });
+  return pages.map(({ path, changeFrequency, priority }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date("2026-09-21T14:00:00.000Z"),
+    changeFrequency,
+    priority,
+  }));
 }

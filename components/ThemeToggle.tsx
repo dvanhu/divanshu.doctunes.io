@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Sparkles } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 interface ThemeToggleProps {
@@ -18,7 +18,7 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
 
   if (!mounted) {
     return (
-      <div className={`w-9 h-9 rounded-xl bg-slate-800/40 dark:bg-slate-800/40 border border-slate-700/50 ${className}`} />
+      <div className={`w-10 h-10 rounded-2xl bg-amber-100 border-2 border-slate-900 ${className}`} />
     );
   }
 
@@ -26,18 +26,20 @@ export default function ThemeToggle({ className = "" }: ThemeToggleProps) {
     <button
       onClick={toggleTheme}
       type="button"
-      aria-label="Toggle Dark and Light theme"
-      className={`relative p-2 rounded-xl border transition-all duration-200 cursor-pointer ${
+      aria-label="Toggle Bright Fun Theme and Dark Arcade Theme"
+      className={`relative p-2.5 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_#0f172a] hover:shadow-[5px_5px_0px_#0f172a] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#0f172a] transition-all cursor-pointer font-bold ${
         theme === "dark"
-          ? "bg-slate-900/80 border-slate-700/60 text-amber-400 hover:bg-slate-800 hover:border-slate-600 shadow-sm shadow-indigo-500/10"
-          : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200 hover:border-slate-400 shadow-sm"
+          ? "bg-indigo-600 text-yellow-300 border-indigo-300 shadow-[3px_3px_0px_#818cf8]"
+          : "bg-amber-300 text-slate-900 hover:bg-amber-400"
       } ${className}`}
-      title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
+      title={`Switch to ${theme === "dark" ? "☀️ Sunshine Mode" : "🌙 Night Arcade Mode"}`}
     >
       {theme === "dark" ? (
-        <Sun className="w-4 h-4 transition-transform duration-300 rotate-0 hover:rotate-45 text-amber-400" />
+        <Sun className="w-5 h-5 text-amber-300 animate-spin" style={{ animationDuration: "12s" }} />
       ) : (
-        <Moon className="w-4 h-4 transition-transform duration-300 -rotate-12 hover:rotate-0 text-slate-700" />
+        <div className="flex items-center gap-1">
+          <Sun className="w-5 h-5 text-amber-900" />
+        </div>
       )}
     </button>
   );

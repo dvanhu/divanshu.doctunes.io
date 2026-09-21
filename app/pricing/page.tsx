@@ -7,67 +7,70 @@ import {
   CheckCircle,
   Sparkles,
   ArrowRight,
-  HelpCircle,
   ShieldCheck,
   Zap,
-  ChevronDown,
-  Globe2,
   ChevronRight,
+  Shield,
+  Flame,
+  Crown,
 } from "lucide-react";
 
 export default function PricingPage() {
   const [annual, setAnnual] = useState(true);
-  const [pageviews, setPageviews] = useState(250000);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const tiers = [
     {
-      name: "Community Starter",
-      tagline: "For open-source projects, personal documentation, and small indie apps.",
+      name: "S.H.I.E.L.D. Cadet 🛡️",
+      tagline: "For indie heroes, open-source projects, and personal documentation portals.",
       monthlyPrice: 0,
       annualPrice: 0,
+      badge: "FREE FOREVER",
+      badgeColor: "bg-blue-600 text-white",
       features: [
         "100% pure static HTML export",
-        "20 pre-built documentation pages",
+        "20 pre-built superhero documentation pages",
         "Complete XML sitemap indexing",
-        "Dual light and dark theme switcher",
+        "Stark Tech & Batcave dual themes",
         "Deploy to GitHub Pages, Cloudflare, S3",
       ],
-      ctaText: "Start Building Free",
+      ctaText: "Enlist for Free 🚀",
       ctaLink: "/docs/quickstart",
       popular: false,
     },
     {
-      name: "Scale & Growth",
-      tagline: "For fast-growing SaaS products, API businesses, and AI platforms.",
+      name: "Justice League Pro ⚡",
+      tagline: "For high-traffic hero teams, SaaS startups, and mission-critical docs.",
       monthlyPrice: 49,
       annualPrice: 39,
+      badge: "AVENGER APPROVED 🌟",
+      badgeColor: "bg-red-600 text-white",
       features: [
-        "All 20 static pages & templates",
+        "All 20 static pages & suit templates",
         "Automated multilingual translation proxy",
         "Sub-20ms global edge cache optimization",
         "Custom domain SSL certificate bridging",
-        "Dedicated email & Slack channel support",
+        "Dedicated Avengers Slack & Discord comms",
         "Priority translation queue",
       ],
-      ctaText: "Get Scale Starter",
+      ctaText: "Claim Pro Armor 🛡️",
       ctaLink: "/docs/quickstart",
       popular: true,
     },
     {
-      name: "Enterprise Dedicated",
-      tagline: "For large enterprise software, mission-critical documentation, and banks.",
+      name: "Cosmic Multiverse Titan 👑",
+      tagline: "For enterprise kingdoms, Wakanda, and universe-scale software architectures.",
       monthlyPrice: 199,
       annualPrice: 159,
+      badge: "INFINITY TIER 💎",
+      badgeColor: "bg-amber-500 text-slate-950",
       features: [
-        "Unlimited static pages & domains",
-        "Custom SLA (99.99% uptime guarantee)",
+        "Unlimited static pages & multiversal domains",
+        "99.99% uptime SLA guarantee",
         "Dedicated edge proxy clustering",
         "SOC2 & GDPR enterprise compliance",
-        "Dedicated solutions architect",
-        "Custom UI / brand design engineering",
+        "Dedicated Stark Industries Solutions Architect",
       ],
-      ctaText: "Contact Enterprise",
+      ctaText: "Contact Multiverse HQ 📡",
       ctaLink: "/contact",
       popular: false,
     },
@@ -76,46 +79,46 @@ export default function PricingPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
-        <Link href="/" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-          Home
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 mb-6">
+        <Link href="/" className="hover:text-amber-400 transition-colors">
+          Multiverse Hub
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-slate-900 dark:text-slate-200 font-semibold">Pricing</span>
+        <span className="text-white font-extrabold">Hero Membership Ranks 💎</span>
       </div>
 
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-semibold">
-          <CreditCard className="w-3.5 h-3.5" />
-          <span>Transparent Pricing</span>
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900 border border-amber-500/40 text-amber-300 font-extrabold text-xs">
+          <Crown className="w-3.5 h-3.5" />
+          <span>Transparent Hero Pricing</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Simple, Predictable Plans
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+          Hero Membership & Armor Plans 🛡️
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          Open-source static starter kit is 100% free. Scale with automated translation proxies when your traffic expands.
+        <p className="text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
+          Open-source static documentation is 100% free forever. Upgrade to high-speed translation proxy tools when your traffic expands.
         </p>
 
-        {/* Annual / Monthly Toggle */}
-        <div className="pt-4 flex items-center justify-center gap-3">
-          <span className={`text-xs font-semibold ${!annual ? "text-slate-900 dark:text-white" : "text-slate-500"}`}>
+        {/* Billing Switch */}
+        <div className="pt-3 flex items-center justify-center gap-3">
+          <span className={`text-xs font-bold ${!annual ? "text-white" : "text-slate-400"}`}>
             Monthly Billing
           </span>
           <button
             onClick={() => setAnnual(!annual)}
-            className="w-12 h-6 rounded-full bg-slate-200 dark:bg-slate-800 p-1 border border-slate-300 dark:border-slate-700 transition-colors relative cursor-pointer"
+            className="w-14 h-7 rounded-full bg-slate-800 p-1 border border-slate-700 transition-colors relative cursor-pointer"
           >
             <div
-              className={`w-4 h-4 rounded-full bg-indigo-600 transition-transform ${
-                annual ? "translate-x-6" : "translate-x-0"
+              className={`w-4 h-4 rounded-full bg-gradient-to-r from-red-600 to-amber-500 transition-transform ${
+                annual ? "translate-x-7" : "translate-x-0"
               }`}
             />
           </button>
-          <span className={`text-xs font-semibold flex items-center gap-1.5 ${annual ? "text-slate-900 dark:text-white" : "text-slate-500"}`}>
+          <span className={`text-xs font-bold flex items-center gap-1.5 ${annual ? "text-white" : "text-slate-400"}`}>
             Annual Billing
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/20">
-              Save 20%
+            <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold border border-emerald-500/30">
+              Save 20% ⚡
             </span>
           </span>
         </div>
@@ -128,54 +131,54 @@ export default function PricingPage() {
           return (
             <div
               key={tier.name}
-              className={`relative rounded-3xl p-8 transition-all flex flex-col justify-between ${
+              className={`collab-card p-8 flex flex-col justify-between ${
                 tier.popular
-                  ? "bg-white dark:bg-slate-900 border-2 border-indigo-500 shadow-xl dark:shadow-indigo-500/10 lg:-translate-y-2"
-                  : "bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 shadow-sm"
+                  ? "bg-slate-950/95 border-2 border-red-500 shadow-2xl shadow-red-600/20 lg:-translate-y-2"
+                  : "bg-slate-950/80 border-slate-800"
               }`}
             >
-              {tier.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
-                  Most Popular
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full ${tier.badgeColor}`}>
+                    {tier.badge}
+                  </span>
                 </div>
-              )}
 
-              <div className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">{tier.name}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                  <h3 className="text-2xl font-black text-white">{tier.name}</h3>
+                  <p className="text-xs font-medium text-slate-400 mt-1 leading-relaxed">
                     {tier.tagline}
                   </p>
                 </div>
 
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white">
+                  <span className="text-4xl sm:text-5xl font-black text-white">
                     ${price}
                   </span>
-                  <span className="text-xs text-slate-500">/ month</span>
+                  <span className="text-xs font-bold text-slate-400">/ month</span>
                 </div>
 
-                <ul className="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-6 text-xs text-slate-700 dark:text-slate-300">
+                <ul className="space-y-2.5 border-t border-slate-800 pt-5 text-xs font-bold text-slate-300">
                   {tier.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-emerald-400 font-black">✓</span>
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800">
+              <div className="mt-8 pt-5 border-t border-slate-800">
                 <Link
                   href={tier.ctaLink}
-                  className={`w-full py-3 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-all ${
+                  className={`w-full py-3.5 flex items-center justify-center gap-2 rounded-xl text-xs font-extrabold transition-all ${
                     tier.popular
-                      ? "bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/25"
-                      : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white"
+                      ? "bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white shadow-lg shadow-red-600/30"
+                      : "bg-slate-800 hover:bg-slate-700 text-white"
                   }`}
                 >
                   <span>{tier.ctaText}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

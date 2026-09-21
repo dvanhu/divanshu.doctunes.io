@@ -21,7 +21,8 @@ interface ShowcaseItem {
   category: string;
   description: string;
   url: string;
-  imageBg: string;
+  emoji: string;
+  bgColor: string;
   languages: number;
   stars: number;
 }
@@ -29,41 +30,45 @@ interface ShowcaseItem {
 const PROJECTS: ShowcaseItem[] = [
   {
     id: "doctunes-cloud",
-    name: "DocTunes Cloud Studio",
+    name: "DocTunes Audio Studio 🎙️",
     category: "Developer Tools",
-    description: "Multi-language API reference and static developer portal running with zero runtime servers.",
+    description: "Multi-language real-time speech and documentation portal running 100% statically.",
     url: "https://divanshu.doctunes.io",
-    imageBg: "from-indigo-600 to-violet-900",
+    emoji: "🚀",
+    bgColor: "bg-amber-300",
     languages: 84,
     stars: 520,
   },
   {
     id: "neural-mesh",
-    name: "NeuralMesh AI Platform",
+    name: "Pixel Panda AI 🐼",
     category: "AI & Machine Learning",
-    description: "Distributed agent framework docs localized for Japanese, German, and French developer teams.",
+    description: "Distributed AI agent knowledge base localized for global indie developer teams.",
     url: "https://example.com/neuralmesh",
-    imageBg: "from-cyan-600 to-blue-900",
+    emoji: "🐼",
+    bgColor: "bg-pink-300",
     languages: 62,
     stars: 840,
   },
   {
     id: "hyper-cache",
-    name: "HyperCache Distributed DB",
+    name: "HyperTurbo Rocket DB 🚀",
     category: "Infrastructure",
-    description: "Global memory-first caching engine documentation and static configuration guides.",
+    description: "In-memory database configuration manual with playful query simulators.",
     url: "https://example.com/hypercache",
-    imageBg: "from-emerald-600 to-teal-950",
+    emoji: "⚡",
+    bgColor: "bg-cyan-300",
     languages: 45,
     stars: 310,
   },
   {
     id: "multilipi-hub",
-    name: "MultiLipi Translation Engine",
+    name: "Magic Translator Hub 🪄",
     category: "Developer Tools",
     description: "Real-time edge translation proxy documentation and language matrix sandbox.",
     url: "https://multilipi.com",
-    imageBg: "from-fuchsia-600 to-pink-950",
+    emoji: "🎪",
+    bgColor: "bg-purple-300",
     languages: 88,
     stars: 1200,
   },
@@ -82,37 +87,36 @@ export default function ShowcasePage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 transition-colors">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
-        <Link href="/" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-          Home
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-400 mb-6">
+        <Link href="/" className="hover:text-pink-600 dark:hover:text-white transition-colors">
+          Home 🎪
         </Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-slate-900 dark:text-slate-200 font-semibold">Showcase</span>
+        <span className="text-slate-900 dark:text-amber-300 font-black">Showcase Gallery 🎨</span>
       </div>
 
       {/* Hero */}
       <div className="text-center max-w-3xl mx-auto mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-semibold">
-          <Layers className="w-3.5 h-3.5" />
-          <span>Community Projects</span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-300 text-slate-950 border-2 border-slate-900 font-black text-xs shadow-[2px_2px_0px_#0f172a]">
+          <span>🎨 Community Art Gallery</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-          Built with DocTunes Static
+        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+          Built with ToonTunes Static! 🎈
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-          Explore static documentation portals built with DocTunes across AI, infrastructure, and developer tooling.
+        <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
+          Take a peek at awesome documentation portals and apps built by developers worldwide.
         </p>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCat(cat)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-2xl text-xs font-black border-2 border-slate-900 transition-all cursor-pointer ${
                 selectedCat === cat
-                  ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
-                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800"
+                  ? "bg-pink-400 text-white shadow-[3px_3px_0px_#0f172a] -translate-y-0.5"
+                  : "bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-amber-100 shadow-[2px_2px_0px_#0f172a]"
               }`}
             >
               {cat}
@@ -126,42 +130,41 @@ export default function ShowcasePage() {
         {filtered.map((proj) => (
           <div
             key={proj.id}
-            className="group rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+            className="cartoon-card p-6 flex flex-col justify-between"
           >
             <div>
               {/* Graphic Banner */}
-              <div className={`h-40 bg-gradient-to-tr ${proj.imageBg} p-6 flex items-end justify-between relative`}>
-                <div className="flex items-center gap-2 text-white text-xs font-bold px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md">
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                  <span>{proj.stars} stars</span>
-                </div>
-                <div className="flex items-center gap-1 text-white text-xs font-bold px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md">
-                  <Globe2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{proj.languages} locales</span>
+              <div className={`h-40 ${proj.bgColor} rounded-2xl border-2 border-slate-900 p-6 flex items-end justify-between relative shadow-[3px_3px_0px_#0f172a]`}>
+                <span className="text-5xl">{proj.emoji}</span>
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1 text-slate-950 text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-slate-900 shadow-[2px_2px_0px_#0f172a]">
+                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                    <span>{proj.stars} stars</span>
+                  </div>
                 </div>
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              <div className="pt-5 space-y-2">
+                <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-200 text-slate-900 border border-slate-900">
                   {proj.category}
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">{proj.name}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <h3 className="text-xl font-black text-slate-900 dark:text-white pt-1">{proj.name}</h3>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
                   {proj.description}
                 </p>
               </div>
             </div>
 
-            <div className="p-6 pt-0 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80 mt-4">
-              <span className="text-xs font-mono text-slate-400 truncate max-w-[200px]">
+            <div className="pt-4 border-t-2 border-slate-900 dark:border-slate-800 flex items-center justify-between mt-4">
+              <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 truncate max-w-[200px]">
                 {proj.url.replace("https://", "")}
               </span>
               <a
                 href={proj.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                className="cartoon-btn-yellow px-3.5 py-1.5 text-xs flex items-center gap-1 font-black"
               >
                 <span>Visit Portal</span>
                 <ExternalLink className="w-3.5 h-3.5" />

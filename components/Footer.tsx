@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Sparkles, ArrowRight, CheckCircle2, Globe, Heart, Shield } from "lucide-react";
+import { Sparkles, ArrowRight, CheckCircle2, Shield, Heart, Zap } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Footer() {
@@ -20,97 +20,115 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-sm mt-auto transition-colors">
+    <footer className="w-full border-t border-slate-800 bg-slate-950 text-slate-300 text-sm mt-auto transition-colors">
+      {/* Top Banner: Iconic Marvel & DC Quote Bar */}
+      <div className="bg-gradient-to-r from-red-950 via-slate-900 to-blue-950 border-b border-slate-800 py-3 px-4 text-center">
+        <p className="text-xs font-bold text-amber-300 flex items-center justify-center gap-2 flex-wrap">
+          <span>⚡ &ldquo;Avengers... Assemble!&rdquo; — Captain America</span>
+          <span className="text-slate-600">|</span>
+          <span>🦇 &ldquo;It&apos;s not who I am underneath, but what I do that defines me.&rdquo; — Batman</span>
+          <span className="text-slate-600">|</span>
+          <span>👑 &ldquo;All hope lies in Doom!&rdquo; — Doctor Doom</span>
+        </p>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-3 group inline-flex">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-400 p-0.5 shadow-md shadow-indigo-500/20">
-                <div className="w-full h-full bg-slate-900 dark:bg-slate-950 rounded-[10px] flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
-                </div>
+              <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-700 shadow-lg">
+                <span className="marvel-badge text-xs px-2 py-0.5 rounded shadow-sm">
+                  MARVEL
+                </span>
+                <span className="text-amber-400 font-black text-xs">✕</span>
+                <span className="dc-badge text-xs px-2 py-0.5 rounded shadow-sm">
+                  DC
+                </span>
               </div>
-              <span className="font-extrabold text-lg text-slate-900 dark:text-white tracking-tight">
-                DocTunes Static Hub
+              <span className="font-extrabold text-xl text-white tracking-tight">
+                Multiverse Initiative
               </span>
             </Link>
-            <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed max-w-sm">
-              High-performance 100% static documentation starter kit. 20 pre-rendered static pages, full sitemap indexing, dual theme engine, and zero server runtime required.
+
+            <p className="text-slate-400 text-xs font-medium leading-relaxed max-w-sm">
+              The official Marvel & DC Multiverse documentation & static development kit. 20 pre-rendered pages, full XML sitemaps, Stark Tech & Wayne Enterprises static infrastructure.
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <ThemeToggle />
-              <span className="text-xs text-slate-500">Toggle Theme Mode</span>
+              <span className="text-xs font-bold text-slate-400">
+                Switch Daylight / Batcave Mode
+              </span>
             </div>
 
             {/* Newsletter */}
             <form onSubmit={handleSubscribe} className="pt-2">
-              <span className="text-xs font-semibold text-slate-800 dark:text-slate-300 block mb-2">
-                Subscribe to release updates & changelog
+              <span className="text-xs font-bold text-slate-200 block mb-2">
+                Join the S.H.I.E.L.D. & Justice League Comms Dispatch 📡
               </span>
               <div className="flex gap-2 max-w-sm">
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="developer@company.com"
-                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-lg text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                  placeholder="avenger@stark-industries.com"
+                  className="w-full px-3.5 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 font-medium focus:outline-none focus:border-amber-400"
                 />
                 <button
                   type="submit"
-                  className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs rounded-lg transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold text-xs transition-all cursor-pointer"
                 >
                   {subscribed ? <CheckCircle2 className="w-4 h-4 text-emerald-300" /> : <ArrowRight className="w-4 h-4" />}
                 </button>
               </div>
               {subscribed && (
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1.5 flex items-center gap-1">
-                  Thank you for subscribing!
+                <p className="text-xs font-bold text-emerald-400 mt-2 flex items-center gap-1">
+                  🛡️ Registered with Multiverse HQ!
                 </p>
               )}
             </form>
           </div>
 
-          {/* Column 1: Core Documentation */}
+          {/* Column 1: Core Guides */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
-              Core Guides
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span>📖 Hero Manuals</span>
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-xs font-semibold">
               <li>
-                <Link href="/docs" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Documentation Hub
+                <Link href="/docs" className="hover:text-amber-300 transition-colors">
+                  Documentation Hub 📚
                 </Link>
               </li>
               <li>
-                <Link href="/docs/quickstart" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Quickstart Guide
+                <Link href="/docs/quickstart" className="hover:text-amber-300 transition-colors">
+                  Suit Up in 3 Mins ⚡
                 </Link>
               </li>
               <li>
-                <Link href="/docs/architecture" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  System Architecture
+                <Link href="/docs/architecture" className="hover:text-amber-300 transition-colors">
+                  Batcomputer Architecture 🦇
                 </Link>
               </li>
               <li>
-                <Link href="/docs/cli" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  CLI & Generators
+                <Link href="/docs/cli" className="hover:text-amber-300 transition-colors">
+                  Mjolnir CLI Generators 🔨
                 </Link>
               </li>
               <li>
-                <Link href="/docs/configuration" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Configuration Specs
+                <Link href="/docs/configuration" className="hover:text-amber-300 transition-colors">
+                  Infinity Stone Config 💎
                 </Link>
               </li>
               <li>
-                <Link href="/docs/deployment" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Deployment Guide
+                <Link href="/docs/deployment" className="hover:text-amber-300 transition-colors">
+                  Helicarrier Deploy ☁️
                 </Link>
               </li>
               <li>
-                <Link href="/docs/security" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Security Protocols
+                <Link href="/docs/security" className="hover:text-amber-300 transition-colors">
+                  Vibranium Security Shield 🛡️
                 </Link>
               </li>
             </ul>
@@ -118,82 +136,86 @@ export default function Footer() {
 
           {/* Column 2: Platform & Tools */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
-              Platform & Tools
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span>⚡ Labs & Tools</span>
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-xs font-semibold">
               <li>
-                <Link href="/api-reference" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  API Reference
+                <Link href="/api-reference" className="hover:text-amber-300 transition-colors">
+                  J.A.R.V.I.S. API Specs 🤖
                 </Link>
               </li>
               <li>
-                <Link href="/playground" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Interactive Playground
+                <Link href="/playground" className="hover:text-amber-300 transition-colors">
+                  Battle Arena Playground 🎮
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Pricing Plans
+                <Link href="/pricing" className="hover:text-amber-300 transition-colors">
+                  Hero Membership Ranks 💎
                 </Link>
               </li>
               <li>
-                <Link href="/showcase" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Project Showcase
+                <Link href="/showcase" className="hover:text-amber-300 transition-colors">
+                  Hall of Heroes Gallery 🏛️
                 </Link>
               </li>
               <li>
-                <Link href="/starters" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Starter Templates
+                <Link href="/starters" className="hover:text-amber-300 transition-colors">
+                  Hero Suit Schematics 🛡️
                 </Link>
               </li>
               <li>
-                <Link href="/integrations" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Ecosystem Integrations
+                <Link href="/integrations" className="hover:text-amber-300 transition-colors">
+                  S.H.I.E.L.D. Integrations 🔌
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Company & Resources */}
+          {/* Column 3: Resources & Info */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-200">
-              Resources & Info
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <span>📰 Gazette & Intel</span>
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-xs font-semibold">
               <li>
-                <Link href="/blog" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Engineering Blog
+                <Link href="/blog" className="hover:text-amber-300 transition-colors">
+                  Daily Bugle & Gotham Gazette 📰
                 </Link>
               </li>
               <li>
-                <Link href="/changelog" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Release Changelog
+                <Link href="/changelog" className="hover:text-amber-300 transition-colors">
+                  Multiverse Timeline Events 🎯
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Knowledge Base & FAQ
+                <Link href="/faq" className="hover:text-amber-300 transition-colors">
+                  Oracle Knowledge Base 💡
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  About the Project
+                <Link href="/about" className="hover:text-amber-300 transition-colors">
+                  The Hero Initiative Manifesto 🦸‍♂️
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Contact & Support
+                <Link href="/contact" className="hover:text-amber-300 transition-colors">
+                  Bat-Signal & Comms Dispatch 🦇
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-indigo-600 dark:hover:text-white transition-colors">
-                  Privacy & Terms
+                <Link href="/privacy" className="hover:text-amber-300 transition-colors">
+                  Sokovia Accords & Privacy 📜
                 </Link>
               </li>
               <li>
-                <a href="/sitemap.xml" target="_blank" className="text-indigo-500 dark:text-indigo-400 font-semibold hover:underline">
-                  sitemap.xml (20 Pages)
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  className="text-amber-400 font-extrabold hover:underline inline-flex items-center gap-1"
+                >
+                  <span>sitemap.xml (20 Pages)</span> 🌐
                 </a>
               </li>
             </ul>
@@ -201,21 +223,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p className="text-slate-500">
-            © {new Date().getFullYear()} DocTunes Starter Kit. Static Testing Edition.
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-slate-400">
+          <p className="flex items-center gap-2">
+            <span>© {new Date().getFullYear()} Marvel & DC Official Multiverse Collab.</span>
+            <span>All superhero trademarks belong to their respective creators.</span>
           </p>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-extrabold text-[11px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
               100% Static Verified
             </span>
-            <Link href="/privacy" className="hover:text-slate-900 dark:hover:text-slate-200">
-              Privacy
-            </Link>
-            <Link href="/contact" className="hover:text-slate-900 dark:hover:text-slate-200">
-              Support
-            </Link>
           </div>
         </div>
       </div>

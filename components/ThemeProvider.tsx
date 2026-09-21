@@ -13,7 +13,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -23,10 +23,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.classList.toggle("dark", savedTheme === "dark");
       document.documentElement.classList.toggle("light", savedTheme === "light");
     } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialTheme = prefersDark ? "dark" : "dark"; // default to sleek dark
+      // Default to light bright fun theme
+      const initialTheme: Theme = "light";
       setThemeState(initialTheme);
-      document.documentElement.classList.toggle("dark", initialTheme === "dark");
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
     }
     setMounted(true);
   }, []);

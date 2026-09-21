@@ -31,14 +31,14 @@ export default function DocsPage() {
   const [searchFilter, setSearchFilter] = useState("");
 
   const sections = [
-    { id: "getting-started", title: "Getting Started", icon: Book },
-    { id: "quickstart", title: "Quickstart Setup", icon: Zap, href: "/docs/quickstart" },
-    { id: "architecture", title: "Architecture & Edge", icon: Layers, href: "/docs/architecture" },
-    { id: "cli", title: "CLI & Scripts", icon: Terminal, href: "/docs/cli" },
-    { id: "configuration", title: "Configuration Specs", icon: Sliders, href: "/docs/configuration" },
-    { id: "deployment", title: "Multi-Cloud Deploy", icon: Cloud, href: "/docs/deployment" },
-    { id: "security", title: "Security Guide", icon: Shield, href: "/docs/security" },
-    { id: "api-reference", title: "API Reference", icon: Code2, href: "/api-reference" },
+    { id: "getting-started", title: "Hero Assembly Manual 📖", icon: Book },
+    { id: "quickstart", title: "Suit Up: 3-Min Quickstart ⚡", icon: Zap, href: "/docs/quickstart" },
+    { id: "architecture", title: "Batcomputer Architecture 🦇", icon: Layers, href: "/docs/architecture" },
+    { id: "cli", title: "Mjolnir CLI Generators 🔨", icon: Terminal, href: "/docs/cli" },
+    { id: "configuration", title: "Infinity Stone Config 💎", icon: Sliders, href: "/docs/configuration" },
+    { id: "deployment", title: "Helicarrier Multi-Cloud ☁️", icon: Cloud, href: "/docs/deployment" },
+    { id: "security", title: "Wakandan Security Shield 🛡️", icon: Shield, href: "/docs/security" },
+    { id: "api-reference", title: "J.A.R.V.I.S. API Specs 🤖", icon: Code2, href: "/api-reference" },
   ];
 
   const filteredSections = sections.filter((s) =>
@@ -50,26 +50,26 @@ export default function DocsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Sidebar Navigation */}
         <aside className="lg:col-span-3 sticky top-24 space-y-4">
-          <div className="p-4 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm backdrop-blur-md">
+          <div className="collab-card p-4 bg-slate-950/90 border border-slate-800">
             {/* Search Input */}
             <div className="relative mb-4">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+              <Search className="w-4 h-4 text-amber-400 absolute left-3 top-3" />
               <input
                 type="text"
                 value={searchFilter}
                 onChange={(e) => setSearchFilter(e.target.value)}
-                placeholder="Filter topics..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                placeholder="Search Hero Manuals..."
+                className="w-full pl-9 pr-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 font-bold focus:outline-none focus:border-amber-400"
               />
             </div>
 
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2 mb-2">
-              Documentation Index
+            <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 px-2 mb-2 flex items-center justify-between">
+              <span>Multiverse Tech Index</span>
+              <span className="marvel-badge text-[8px] py-0.2 px-1">MARVEL × DC</span>
             </div>
 
-            <nav className="space-y-1">
+            <nav className="space-y-1.5">
               {filteredSections.map((sec) => {
-                const Icon = sec.icon;
                 const isActive = activeSection === sec.id;
 
                 if (sec.href) {
@@ -77,13 +77,10 @@ export default function DocsPage() {
                     <Link
                       key={sec.id}
                       href={sec.href}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-all"
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-900/60 border border-slate-800 text-slate-300 hover:text-white hover:border-amber-500 hover:bg-slate-800 transition-all"
                     >
-                      <div className="flex items-center gap-2.5">
-                        <Icon className="w-3.5 h-3.5 text-slate-400" />
-                        <span>{sec.title}</span>
-                      </div>
-                      <ArrowRight className="w-3 h-3 text-slate-400" />
+                      <span>{sec.title}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-slate-500" />
                     </Link>
                   );
                 }
@@ -96,32 +93,31 @@ export default function DocsPage() {
                       const el = document.getElementById(sec.id);
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium transition-all text-left cursor-pointer ${
+                    className={`w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all text-left cursor-pointer ${
                       isActive
-                        ? "bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-600/20"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60"
+                        ? "bg-gradient-to-r from-red-600 to-amber-600 text-white border-amber-400 shadow-md shadow-red-600/20"
+                        : "bg-slate-900/60 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white"
                     }`}
                   >
-                    <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-slate-400"}`} />
                     <span>{sec.title}</span>
                   </button>
                 );
               })}
             </nav>
 
-            <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <div className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/40 text-xs text-indigo-900 dark:text-indigo-300 space-y-1">
-                <span className="font-bold flex items-center gap-1.5 text-indigo-700 dark:text-indigo-200">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-500" /> Dedicated Guides
+            <div className="mt-6 pt-4 border-t border-slate-800">
+              <div className="p-3.5 rounded-2xl bg-gradient-to-br from-red-950/60 to-slate-900 border border-red-500/30 text-xs text-slate-300 space-y-1">
+                <span className="font-extrabold flex items-center gap-1.5 text-amber-300">
+                  ⚡ Stark Tech Assembly
                 </span>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                  Access individual pages for architecture, deployment, and security.
+                <p className="text-[11px] text-slate-400">
+                  &ldquo;Sometimes you gotta run before you can walk.&rdquo; — Tony Stark
                 </p>
                 <Link
                   href="/docs/quickstart"
-                  className="inline-block mt-2 font-semibold text-[11px] text-indigo-600 dark:text-cyan-400 hover:underline"
+                  className="inline-block mt-2 font-bold text-[11px] text-red-400 hover:underline"
                 >
-                  Go to Quickstart →
+                  Suit Up with Quickstart →
                 </Link>
               </div>
             </div>
@@ -129,128 +125,133 @@ export default function DocsPage() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="lg:col-span-9 space-y-12">
+        <main className="lg:col-span-9 space-y-10">
           {/* Section: Getting Started */}
           <section
             id="getting-started"
-            className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6"
+            className="collab-card p-6 sm:p-8 bg-slate-950/90 border border-slate-800 space-y-6"
           >
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                <Book className="w-5 h-5" />
+              <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-3xl shadow-lg">
+                🤖
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                Getting Started with DocTunes
-              </h1>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-black text-white">
+                  Hero Academy & Assembly Manual
+                </h1>
+                <p className="text-xs font-bold text-amber-400 mt-0.5">
+                  100% Static Marvel & DC Multiverse Architecture
+                </p>
+              </div>
             </div>
 
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              DocTunes is engineered as a zero-dependency, 100% static documentation starter kit. It combines Next.js static export with Tailwind CSS v4, dynamic Light & Dark themes, and pre-indexed XML sitemaps.
+            <p className="text-sm font-medium text-slate-300 leading-relaxed">
+              Welcome to the official Multiverse Documentation Platform. Built on pure static Next.js export, pre-rendered with zero runtime servers, full XML sitemaps, and equipped with Stark Tech & Wayne Enterprises tools.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/docs/quickstart"
-                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all flex items-center justify-between group"
+                className="marvel-card p-5 rounded-2xl flex items-center justify-between"
               >
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
-                    Quickstart Guide
+                  <h3 className="font-extrabold text-sm text-white">
+                    Suit Up Quickstart 🚀
                   </h3>
-                  <p className="text-xs text-slate-500">Run and compile in 3 minutes</p>
+                  <p className="text-xs text-slate-400">Run and export in under 3 minutes</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-red-400" />
               </Link>
 
               <Link
                 href="/docs/architecture"
-                className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition-all flex items-center justify-between group"
+                className="dc-card p-5 rounded-2xl flex items-center justify-between"
               >
                 <div>
-                  <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
-                    System Architecture
+                  <h3 className="font-extrabold text-sm text-white">
+                    Batcomputer Architecture 🦇
                   </h3>
-                  <p className="text-xs text-slate-500">Static compilation & edge delivery</p>
+                  <p className="text-xs text-slate-400">Quantum static edge delivery</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-cyan-400" />
               </Link>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">Installation</h3>
+            <div className="space-y-3 pt-2">
+              <h3 className="text-base font-extrabold text-white">Bootstrap Command ⚡</h3>
               <CodeBlock
                 language="bash"
-                code={`npx create-doctunes-app@latest my-static-docs
-cd my-static-docs
+                code={`npx create-doctunes-app@latest my-hero-docs
+cd my-hero-docs
 npm install
 npm run dev`}
               />
             </div>
           </section>
 
-          {/* Section: Sub-guides Index */}
+          {/* Sub-guides Grid */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-base">
-                <Terminal className="w-5 h-5" />
-                <span>CLI & Tooling</span>
+            <div className="marvel-card p-6 rounded-2xl space-y-3">
+              <div className="flex items-center gap-2 text-white font-extrabold text-base">
+                <span className="text-2xl">🔨</span>
+                <span>Mjolnir CLI Generators</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Build commands, development scripts, linting, and continuous static export workflows.
+              <p className="text-xs font-medium text-slate-400 leading-relaxed">
+                Thor&apos;s hammer build scripts, local serving tools, and automated GitHub Actions CI/CD workflows.
               </p>
               <Link
                 href="/docs/cli"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:underline pt-1"
               >
-                View CLI Docs <ArrowRight className="w-3.5 h-3.5" />
+                Inspect CLI Tools →
               </Link>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-base">
-                <Sliders className="w-5 h-5" />
-                <span>Configuration</span>
+            <div className="dc-card p-6 rounded-2xl space-y-3">
+              <div className="flex items-center gap-2 text-white font-extrabold text-base">
+                <span className="text-2xl">💎</span>
+                <span>Infinity Stone Config</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Customize metadata headers, canonical domains, trailing slashes, and theme defaults.
+              <p className="text-xs font-medium text-slate-400 leading-relaxed">
+                Tune your canonical domain, metadata schemas, and 100% static export parameters.
               </p>
               <Link
                 href="/docs/configuration"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-400 hover:underline pt-1"
               >
-                View Configuration Specs <ArrowRight className="w-3.5 h-3.5" />
+                Inspect Configuration →
               </Link>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-base">
-                <Cloud className="w-5 h-5" />
-                <span>Multi-Cloud Deployment</span>
+            <div className="dc-card p-6 rounded-2xl space-y-3">
+              <div className="flex items-center gap-2 text-white font-extrabold text-base">
+                <span className="text-2xl">☁️</span>
+                <span>Helicarrier & Watchtower Deploy</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Step-by-step guides for GitHub Pages, Cloudflare Pages, AWS S3/CloudFront, and Vercel.
+              <p className="text-xs font-medium text-slate-400 leading-relaxed">
+                Deploy static bundles directly to GitHub Pages, Cloudflare Pages, S3, or Vercel.
               </p>
               <Link
                 href="/docs/deployment"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-400 hover:underline pt-1"
               >
-                View Deployment Guide <ArrowRight className="w-3.5 h-3.5" />
+                Inspect Deployment →
               </Link>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-base">
-                <Shield className="w-5 h-5" />
-                <span>Security Hardening</span>
+            <div className="doom-card p-6 rounded-2xl space-y-3">
+              <div className="flex items-center gap-2 text-white font-extrabold text-base">
+                <span className="text-2xl">🛡️</span>
+                <span>Wakandan Vibranium Security</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                HTTP response headers, CSP enforcement, zero SSR attack surface, and data privacy.
+              <p className="text-xs font-medium text-slate-400 leading-relaxed">
+                HTTP security headers, Content Security Policy, and zero SSR attack exposure.
               </p>
               <Link
                 href="/docs/security"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline pt-2"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 hover:underline pt-1"
               >
-                View Security Guide <ArrowRight className="w-3.5 h-3.5" />
+                Inspect Security Protocol →
               </Link>
             </div>
           </section>
