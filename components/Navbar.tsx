@@ -17,19 +17,21 @@ import {
   Sparkles,
 } from "lucide-react";
 import SearchModal from "./SearchModal";
+import SuitUpDrawer from "./SuitUpDrawer";
 import { MarvelLogo, DcLogo } from "./HeroBadges";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [suitDrawerOpen, setSuitDrawerOpen] = useState(false);
 
   const mainNav = [
     { name: "CHARACTERS", href: "/showcase" },
     { name: "COMICS & GUIDES", href: "/docs" },
     { name: "MOVIES & TV", href: "/starters" },
     { name: "GAMES & ARENA", href: "/playground" },
-    { name: "NEWS", href: "/blog" },
+    { name: "NEWS & BUGLE", href: "/blog" },
     { name: "HERO RANKS", href: "/pricing" },
     { name: "SITEMAP (20 PAGES)", href: "/changelog" },
   ];
@@ -37,7 +39,7 @@ export default function Navbar() {
   return (
     <>
       {/* Top Stream Ticker (Exact Marvel / DC Style) */}
-      <div className="w-full bg-[#111625] text-white border-b border-slate-800 text-[11px] font-bold py-1.5 px-4 text-center tracking-wider uppercase flex items-center justify-center gap-2 overflow-hidden">
+      <div className="w-full bg-[#111625] text-white border-b border-slate-800 text-[11px] font-bold py-1.5 px-4 text-center tracking-wider uppercase flex items-center justify-center gap-2 overflow-hidden shadow-xs">
         <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
         <span className="text-amber-400 font-black">OFFICIAL CROSSOVER:</span>
         <span className="truncate">STREAM X-MEN &apos;97, THE CAPED CRUSADER &amp; AVENGERS: DOOMSDAY (2026)</span>
@@ -91,11 +93,11 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right Actions: Search + Sign In + Suit Up CTA */}
-            <div className="flex items-center gap-3">
+            {/* Right Actions: Search + Suit Up CTA */}
+            <div className="flex items-center gap-2.5 sm:gap-3">
               <button
                 onClick={() => setSearchOpen(true)}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold transition-all"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold transition-all cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 text-slate-500" />
                 <span className="hidden md:inline">Search Multiverse</span>
@@ -104,13 +106,13 @@ export default function Navbar() {
                 </kbd>
               </button>
 
-              <Link
-                href="/docs/quickstart"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#e62429] hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all"
+              <button
+                onClick={() => setSuitDrawerOpen(true)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#e62429] hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-sm hover:scale-105 transition-all cursor-pointer"
               >
                 <Zap className="w-3.5 h-3.5 text-amber-200 fill-amber-200" />
                 <span>SUIT UP 🚀</span>
-              </Link>
+              </button>
 
               {/* Mobile menu trigger */}
               <button
@@ -140,20 +142,25 @@ export default function Navbar() {
               ))}
             </div>
 
-            <Link
-              href="/docs/quickstart"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#e62429] text-white font-black text-xs uppercase shadow-sm"
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setSuitDrawerOpen(true);
+              }}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#e62429] text-white font-black text-xs uppercase shadow-sm cursor-pointer"
             >
               <Zap className="w-4 h-4 text-amber-200" />
-              <span>SUIT UP NOW (QUICKSTART)</span>
-            </Link>
+              <span>OPEN SUIT UP ARMORY</span>
+            </button>
           </div>
         )}
       </header>
 
       {/* Global Search Modal */}
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      {/* Interactive Suit Up Drawer */}
+      <SuitUpDrawer isOpen={suitDrawerOpen} onClose={() => setSuitDrawerOpen(false)} />
     </>
   );
 }

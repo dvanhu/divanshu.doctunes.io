@@ -9,7 +9,26 @@ export interface Hero {
   color: string;
   badgeClass: string;
   avatar: string;
+  bio: string;
   stats: { strength: number; speed: number; intelligence: number; tech: number };
+}
+
+export interface MovieSlate {
+  id: string;
+  title: string;
+  universe: "Marvel" | "DC";
+  studio: "Marvel Studios" | "DC Studios" | "DC Entertainment";
+  releaseYear: string;
+  director: string;
+  cast: string[];
+  tagline: string;
+  synopsis: string;
+  heroName: string;
+  link: string;
+  headerBg: string;
+  accentBorder: string;
+  icon: string;
+  badge: string;
 }
 
 export const HERO_ROSTER: Hero[] = [
@@ -24,6 +43,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-red-600 to-amber-500",
     badgeClass: "marvel-badge",
     avatar: "🤖",
+    bio: "Genius, billionaire, playboy, philanthropist. Tony Stark engineered the Mark armor series powered by the Arc Reactor to protect Earth from cosmic threats.",
     stats: { strength: 88, speed: 85, intelligence: 100, tech: 100 },
   },
   {
@@ -37,6 +57,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-slate-900 to-amber-500",
     badgeClass: "dc-badge",
     avatar: "🦇",
+    bio: "Gotham City's Dark Knight. A master tactician with limitless Wayne Enterprises resources, fighting for justice in the shadows.",
     stats: { strength: 82, speed: 75, intelligence: 100, tech: 98 },
   },
   {
@@ -50,6 +71,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-blue-600 to-red-600",
     badgeClass: "dc-badge",
     avatar: "🦸‍♂️",
+    bio: "The Man of Tomorrow born on Krypton. Raised in Smallville, Kal-El defends Earth as the beacon of hope and ultimate power.",
     stats: { strength: 100, speed: 99, intelligence: 85, tech: 70 },
   },
   {
@@ -63,6 +85,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-emerald-700 to-slate-900",
     badgeClass: "doom-badge",
     avatar: "👑",
+    bio: "Monarch of Latveria, supreme sorcerer and scientific titan. Victor Von Doom will reshape the Multiverse in Avengers: Doomsday.",
     stats: { strength: 95, speed: 82, intelligence: 100, tech: 99 },
   },
   {
@@ -76,6 +99,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-blue-700 to-red-600",
     badgeClass: "marvel-badge",
     avatar: "⭐",
+    bio: "The First Avenger. Embodiment of courage, tactical battlefield leadership, and unbroken moral strength.",
     stats: { strength: 85, speed: 80, intelligence: 90, tech: 75 },
   },
   {
@@ -89,6 +113,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-red-600 to-yellow-400",
     badgeClass: "dc-badge",
     avatar: "⚡",
+    bio: "The Fastest Man Alive. Tapping directly into the cosmic Speed Force, Barry can run across dimensions and alter timelines.",
     stats: { strength: 78, speed: 100, intelligence: 92, tech: 85 },
   },
   {
@@ -102,6 +127,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-sky-600 to-amber-400",
     badgeClass: "marvel-badge",
     avatar: "🔨",
+    bio: "Crown Prince of Asgard and God of Thunder. Wielding enchanted Uru weapons to summon devastating lightning across the Nine Realms.",
     stats: { strength: 98, speed: 90, intelligence: 78, tech: 80 },
   },
   {
@@ -115,6 +141,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-red-600 to-blue-600",
     badgeClass: "marvel-badge",
     avatar: "🕷️",
+    bio: "Friendly neighborhood hero Peter Parker. Balancing academic brilliance with superhuman acrobatics across the New York skyline.",
     stats: { strength: 84, speed: 92, intelligence: 95, tech: 88 },
   },
   {
@@ -128,6 +155,7 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-slate-800 to-red-900",
     badgeClass: "dc-badge",
     avatar: "💀",
+    bio: "An ancient Kryptonian bio-weapon engineered to adapt to any killing blow and return stronger to obliterate worlds.",
     stats: { strength: 100, speed: 85, intelligence: 40, tech: 20 },
   },
   {
@@ -141,6 +169,129 @@ export const HERO_ROSTER: Hero[] = [
     color: "from-purple-900 to-amber-500",
     badgeClass: "marvel-badge",
     avatar: "💎",
+    bio: "Warlord of Titan who conquered galaxies to gather the six Infinity Stones and achieve universal balance with a single snap.",
     stats: { strength: 99, speed: 82, intelligence: 98, tech: 96 },
+  },
+];
+
+export const MOVIE_SLATE: MovieSlate[] = [
+  {
+    id: "avengers-doomsday",
+    title: "Avengers: Doomsday",
+    universe: "Marvel",
+    studio: "Marvel Studios",
+    releaseYear: "2026",
+    director: "Anthony & Joe Russo",
+    cast: ["Robert Downey Jr. (Doctor Doom)", "Pedro Pascal (Reed Richards)", "Benedict Cumberbatch (Doctor Strange)"],
+    tagline: "Robert Downey Jr. returns as Victor Von Doom. The Multiverse will collapse in Secret Wars.",
+    synopsis: "The multiverse incursion reaches its apex as Doctor Doom harnesses godlike cosmic powers to reshape the timeline and bring the Avengers to their knees.",
+    heroName: "Doctor Doom",
+    link: "/starters",
+    headerBg: "bg-[#064e3b] text-emerald-300",
+    accentBorder: "border-emerald-500",
+    icon: "👑",
+    badge: "MARVEL STUDIOS • 2026",
+  },
+  {
+    id: "batman-day",
+    title: "Batman Day: Caped Crusader",
+    universe: "DC",
+    studio: "DC Entertainment",
+    releaseYear: "2026",
+    director: "Bruce Timm & Matt Reeves",
+    cast: ["Bruce Wayne (Batman)", "Jim Gordon", "Selina Kyle (Catwoman)"],
+    tagline: "A day for all Batman fans. The Dark Knight's legendary Gotham archives and official reading guides.",
+    synopsis: "Step into 1940s noir Gotham where Batman operates without high-tech crutches, using pure deductive detective logic to dismantle the mob.",
+    heroName: "Batman",
+    link: "/starters",
+    headerBg: "bg-slate-900 text-amber-400",
+    accentBorder: "border-amber-400",
+    icon: "🦇",
+    badge: "DC COMICS • OFFICIAL",
+  },
+  {
+    id: "spiderman-brand-new-day",
+    title: "Spider-Man: Brand New Day",
+    universe: "Marvel",
+    studio: "Marvel Studios",
+    releaseYear: "2026",
+    director: "Destin Daniel Cretton",
+    cast: ["Tom Holland (Peter Parker)", "Zendaya (MJ)", "Charlie Cox (Daredevil)"],
+    tagline: "Swinging through the multiverse. With great power comes great responsibility.",
+    synopsis: "Peter Parker operates as an anonymous street-level hero in Manhattan, teaming up with Daredevil to stop kingpin crime syndicates.",
+    heroName: "Spider-Man",
+    link: "/starters",
+    headerBg: "bg-[#e62429] text-white",
+    accentBorder: "border-red-500",
+    icon: "🕷️",
+    badge: "MARVEL STUDIOS • CINEMATIC",
+  },
+  {
+    id: "superman-legacy",
+    title: "Superman: Man of Tomorrow",
+    universe: "DC",
+    studio: "DC Studios",
+    releaseYear: "2025",
+    director: "James Gunn",
+    cast: ["David Corenswet (Clark Kent)", "Rachel Brosnahan (Lois Lane)", "Nicholas Hoult (Lex Luthor)"],
+    tagline: "Look up in the sky! Truth, Justice, and a Better Tomorrow across all timelines.",
+    synopsis: "Clark Kent reconciles his Kryptonian heritage with his human upbringing, embodying kindness in a world that views kindness as old-fashioned.",
+    heroName: "Superman",
+    link: "/starters",
+    headerBg: "bg-[#004f9f] text-white",
+    accentBorder: "border-blue-500",
+    icon: "🦸‍♂️",
+    badge: "DC STUDIOS • CANON",
+  },
+  {
+    id: "deadpool-wolverine",
+    title: "Deadpool & Wolverine",
+    universe: "Marvel",
+    studio: "Marvel Studios",
+    releaseYear: "2024",
+    director: "Shawn Levy",
+    cast: ["Ryan Reynolds (Wade Wilson)", "Hugh Jackman (Logan)", "Emma Corrin (Cassandra Nova)"],
+    tagline: "Maximum effort across all timelines and cinematic multiverse incursions.",
+    synopsis: "Wade Wilson teams up with a reluctant Wolverine variant to save his universe from TVA pruning in an explosive, R-rated multiverse road trip.",
+    heroName: "Deadpool & Wolverine",
+    link: "/starters",
+    headerBg: "bg-[#881337] text-rose-200",
+    accentBorder: "border-rose-400",
+    icon: "⚔️",
+    badge: "MARVEL STUDIOS • RATED R",
+  },
+  {
+    id: "lanterns-dc",
+    title: "Lanterns: Green Lantern Corps",
+    universe: "DC",
+    studio: "DC Studios",
+    releaseYear: "2026",
+    director: "Chris Mundy & Damon Lindelof",
+    cast: ["Hal Jordan (Veteran)", "John Stewart (Recruit)", "Sinestro"],
+    tagline: "In brightest day, in blackest night, no evil shall escape our sight.",
+    synopsis: "An intergalactic buddy-cop mystery set on Earth as legendary Lantern Hal Jordan mentors young recruit John Stewart investigating a dark cosmic conspiracy.",
+    heroName: "Green Lantern",
+    link: "/starters",
+    headerBg: "bg-[#065f46] text-emerald-200",
+    accentBorder: "border-teal-400",
+    icon: "🟢",
+    badge: "DC STUDIOS • HBO MAX",
+  },
+  {
+    id: "fantastic-four",
+    title: "The Fantastic Four: First Steps",
+    universe: "Marvel",
+    studio: "Marvel Studios",
+    releaseYear: "2025",
+    director: "Matt Shakman",
+    cast: ["Pedro Pascal (Mister Fantastic)", "Vanessa Kirby (Invisible Woman)", "Joseph Quinn (Human Torch)", "Ebon Moss-Bachrach (The Thing)"],
+    tagline: "Marvel's First Family enters a retro-futuristic 1960s universe.",
+    synopsis: "Set in a vibrant 1960s alternate Earth, the Fantastic Four explore cosmic frontiers while defending the world from Galactus and the Silver Surfer.",
+    heroName: "Fantastic Four",
+    link: "/starters",
+    headerBg: "bg-[#0369a1] text-sky-200",
+    accentBorder: "border-sky-400",
+    icon: "4️⃣",
+    badge: "MARVEL STUDIOS • RETRO 60S",
   },
 ];
