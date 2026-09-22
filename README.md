@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🦸‍♂️ Marvel × DC Multiverse — Documentation Starter Kit
 
-## Getting Started
+An official Marvel Studios & DC Entertainment Multiverse documentation platform and starter kit built with **Next.js 16**, **React 19**, and **Tailwind CSS v4**.
 
-First, run the development server:
+Featuring pre-rendered static routes, interactive superhero archives, reading guides, built-in search, dark/light theme switching, and multilingual translation proxy integration.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ✨ Features
+
+- ⚡ **Next.js 16 & React 19** with Turbopack for ultra-fast performance.
+- 🎨 **Tailwind CSS v4** with custom dark/light theme support.
+- 🌐 **Multilingual Ready**: Configured for multi-language subdirectories (`/hi/`, `/fr/`, `/de/`, `/nl/`) powered by edge translation integration and `hreflang` SEO tags.
+- 📚 **Full Documentation Suite**:
+  - Quickstart, Architecture, CLI, Configuration, Deployment & Security guides.
+  - Interactive API Reference and Playground.
+  - Blog, Changelog, FAQ, Starters, and Showcase.
+- 🦸 **Interactive Hero Roster**: Searchable Marvel & DC character database with character quotes, comics, and multimedia showcase.
+- 🔍 **Search & Command Palette**: Instant client-side modal search across all documentation sections.
+- 🚀 **SEO & Schema Optimized**: Auto-generated dynamic `sitemap.xml`, `robots.txt`, OpenGraph metadata, and structured JSON-LD schemas.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (version 18.18+ or 20+)
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/dvanhu/documentation-starter-kit.git
+   cd documentation-starter-kit
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Run the local development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🛠️ Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server on `localhost:3000` |
+| `npm run build` | Build the optimized production application |
+| `npm run start` | Run the built production server locally |
+| `npm run lint` | Run ESLint across all TypeScript and TSX files |
+
+---
+
+## 📁 Project Structure
+
+```text
+documentation-starter-kit/
+├── app/
+│   ├── about/             # About the Multiverse platform
+│   ├── api-reference/     # Interactive API documentation
+│   ├── blog/              # Multiverse blog & announcements
+│   ├── changelog/         # Product updates & release history
+│   ├── contact/           # Contact & support page
+│   ├── docs/              # Core documentation
+│   │   ├── architecture/  # Architecture & design breakdown
+│   │   ├── cli/           # CLI tool documentation
+│   │   ├── configuration/ # Configuration guide
+│   │   ├── deployment/    # Vercel & cloud deployment guide
+│   │   ├── quickstart/    # Getting started guide
+│   │   └── security/      # Security & compliance
+│   ├── faq/               # Frequently asked questions
+│   ├── integrations/      # Third-party integrations
+│   ├── playground/        # Interactive code & component playground
+│   ├── pricing/           # Tier & pricing breakdown
+│   ├── privacy/           # Privacy policy & terms
+│   ├── showcase/          # Community & project showcase
+│   ├── starters/          # Starter templates repository
+│   ├── layout.tsx         # Root layout with SEO, theme provider & head tags
+│   ├── page.tsx           # Multiverse landing & hero discovery hub
+│   ├── robots.ts          # Dynamic robots.txt generation
+│   └── sitemap.ts         # Dynamic sitemap.xml generator
+├── components/            # Reusable UI components (Navbar, Footer, Search, etc.)
+├── middleware.ts          # Edge middleware for Multilipi multilingual proxy routing
+├── next.config.ts         # Next.js build configuration
+└── package.json           # Dependencies and scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌍 Multilingual Integration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The platform includes Edge Middleware ([`middleware.ts`](./middleware.ts)) configured to route language sub-paths (`/hi/`, `/fr/`, `/de/`, `/nl/`, etc.) seamlessly to the translation proxy while serving the base site on `/`.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🚢 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy on Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The fastest way to deploy is using the [Vercel Platform](https://vercel.com/):
 
-## Deploy on Vercel
+1. Push your repository to GitHub.
+2. Import the project into Vercel.
+3. Vercel will automatically detect Next.js and deploy your application.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+
+This project is private and maintained by the Multiverse Initiative team.
