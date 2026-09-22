@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      fr: "https://fr.divanshu.doctunes.io/",
-      hi: "https://hi.divanshu.doctunes.io/",
-      de: "https://de.divanshu.doctunes.io/",
+      hi: "https://divanshu.doctunes.io/hi/",
+      fr: "https://divanshu.doctunes.io/fr/",
+      de: "https://divanshu.doctunes.io/de/",
     },
   },
   openGraph: {
@@ -117,15 +117,15 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
-        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
-        <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/de/" hrefLang="de" rel="alternate" />
         <script
           src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "730f27d7-d5ab-415f-80a7-6dfe34f47c27",
+            "multilipi-key": "75a75f3f-6a2c-47b3-9e47-eb51bf5d59f5",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
