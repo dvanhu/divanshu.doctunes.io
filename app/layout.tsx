@@ -117,15 +117,15 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
       <head>
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
+        <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
         <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
         <link href="https://fr.divanshu.doctunes.io/" hrefLang="fr" rel="alternate" />
-        <link href="https://de.divanshu.doctunes.io/" hrefLang="de" rel="alternate" />
         <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "730f27d7-d5ab-415f-80a7-6dfe34f47c27",
+            "multilipi-key": "730f27d7-d5ab-415f-80a7-6dfe34f47c27",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
