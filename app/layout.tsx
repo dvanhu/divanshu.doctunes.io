@@ -80,6 +80,14 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
 };
 
 const jsonLd = {
@@ -117,6 +125,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
         <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
         <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
