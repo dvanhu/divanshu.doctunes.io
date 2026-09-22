@@ -49,6 +49,7 @@ export const metadata: Metadata = {
       hi: "https://divanshu.doctunes.io/hi/",
       fr: "https://divanshu.doctunes.io/fr/",
       de: "https://divanshu.doctunes.io/de/",
+      nl: "https://divanshu.doctunes.io/nl/",
     },
   },
   openGraph: {
@@ -120,12 +121,13 @@ export default function RootLayout({
         <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
         <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
         <link href="https://divanshu.doctunes.io/de/" hrefLang="de" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/nl/" hrefLang="nl" rel="alternate" />
         <script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "75a75f3f-6a2c-47b3-9e47-eb51bf5d59f5",
+            "translation-live-api-key": "8d79b53d-c704-4023-8d45-c06ef24c7b82",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
