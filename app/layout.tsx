@@ -46,16 +46,15 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      hi: "https://divanshu.doctunes.io/hi/",
       fr: "https://divanshu.doctunes.io/fr/",
+      es: "https://divanshu.doctunes.io/es/",
       de: "https://divanshu.doctunes.io/de/",
-      nl: "https://divanshu.doctunes.io/nl/",
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["fr_FR", "hi_IN", "de_DE"],
+    alternateLocale: ["fr_FR", "es_ES", "de_DE"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -100,7 +99,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: ["en", "fr", "hi", "de"],
+      inLanguage: ["en", "fr", "es", "de"],
     },
     {
       "@type": "SoftwareApplication",
@@ -127,16 +126,15 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
         <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/es/" hrefLang="es" rel="alternate" />
         <link href="https://divanshu.doctunes.io/de/" hrefLang="de" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/nl/" hrefLang="nl" rel="alternate" />
         <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "8d79b53d-c704-4023-8d45-c06ef24c7b82",
+            "multilipi-key": "bf465b9c-2b9a-4fd0-9a1a-eb0e8d86a9c2",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
