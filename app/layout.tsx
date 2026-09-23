@@ -47,14 +47,14 @@ export const metadata: Metadata = {
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
       fr: "https://divanshu.doctunes.io/fr/",
+      ro: "https://divanshu.doctunes.io/ro/",
       es: "https://divanshu.doctunes.io/es/",
-      de: "https://divanshu.doctunes.io/de/",
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["fr_FR", "es_ES", "de_DE"],
+    alternateLocale: ["fr_FR", "ro_RO", "es_ES"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -99,7 +99,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: ["en", "fr", "es", "de"],
+      inLanguage: ["en", "fr", "ro", "es"],
     },
     {
       "@type": "SoftwareApplication",
@@ -127,14 +127,14 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
         <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/ro/" hrefLang="ro" rel="alternate" />
         <link href="https://divanshu.doctunes.io/es/" hrefLang="es" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/de/" hrefLang="de" rel="alternate" />
         <script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "bf465b9c-2b9a-4fd0-9a1a-eb0e8d86a9c2",
+            "translation-live-api-key": "025fb2bd-72e2-45da-9181-7b02f91621dc",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
