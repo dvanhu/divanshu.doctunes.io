@@ -46,15 +46,17 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
+      hi: "https://divanshu.doctunes.io/hi/",
       fr: "https://divanshu.doctunes.io/fr/",
-      ro: "https://divanshu.doctunes.io/ro/",
+      pa: "https://divanshu.doctunes.io/pa/",
       es: "https://divanshu.doctunes.io/es/",
+      ro: "https://divanshu.doctunes.io/ro/",
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["fr_FR", "ro_RO", "es_ES"],
+    alternateLocale: ["hi_IN", "fr_FR", "pa_IN", "es_ES", "ro_RO"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -99,7 +101,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: ["en", "fr", "ro", "es"],
+      inLanguage: ["en", "hi", "fr", "pa", "es", "ro"],
     },
     {
       "@type": "SoftwareApplication",
@@ -126,15 +128,17 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
         <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/ro/" hrefLang="ro" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/pa/" hrefLang="pa" rel="alternate" />
         <link href="https://divanshu.doctunes.io/es/" hrefLang="es" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/ro/" hrefLang="ro" rel="alternate" />
         <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "025fb2bd-72e2-45da-9181-7b02f91621dc",
+            "multilipi-key": "55cc179e-770d-4fc8-a756-ac264b0a85b8",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
