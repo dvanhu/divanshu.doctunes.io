@@ -46,15 +46,15 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      fr: "https://divanshu.doctunes.io/fr/",
-      de: "https://divanshu.doctunes.io/de/",
-      es: "https://divanshu.doctunes.io/es/",
+      hi: "https://hi.divanshu.doctunes.io/",
+      pa: "https://pa.divanshu.doctunes.io/",
+      mr: "https://mr.divanshu.doctunes.io/",
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["fr_FR", "de_DE", "es_ES"],
+    alternateLocale: ["hi_IN", "pa_IN", "mr_IN"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -99,7 +99,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: ["en", "fr", "de", "es"],
+      inLanguage: ["en", "hi", "pa", "mr"],
     },
     {
       "@type": "SoftwareApplication",
@@ -126,15 +126,15 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/de/" hrefLang="de" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/es/" hrefLang="es" rel="alternate" />
+        <link href="https://hi.divanshu.doctunes.io/" hrefLang="hi" rel="alternate" />
+        <link href="https://pa.divanshu.doctunes.io/" hrefLang="pa" rel="alternate" />
+        <link href="https://mr.divanshu.doctunes.io/" hrefLang="mr" rel="alternate" />
         <script
-          src="https://script-cdn.multilipi.com/static/JS/page_translations.js"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "multilipi-key": "7aa5de51-a3b9-4452-a4e4-d201e9f8414d",
+            "translation-live-api-key": "a06bc246-9085-4999-85e1-03c0b4a90956",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
