@@ -44,10 +44,18 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
+    languages: {
+      "x-default": "https://divanshu.doctunes.io/",
+      hi: "https://divanshu.doctunes.io/hi/",
+      fr: "https://divanshu.doctunes.io/fr/",
+      ru: "https://divanshu.doctunes.io/ru/",
+      sl: "https://divanshu.doctunes.io/sl/",
+    },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
+    alternateLocale: ["hi_IN", "fr_FR", "ru_RU", "sl_SI"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -92,7 +100,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: "en",
+      inLanguage: ["en", "hi", "fr", "ru", "sl"],
     },
     {
       "@type": "SoftwareApplication",
@@ -118,6 +126,22 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/ru/" hrefLang="ru" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/sl/" hrefLang="sl" rel="alternate" />
+        <script
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          crossOrigin="anonymous"
+          defer
+          {...({
+            "translation-live-api-key": "d015bf67-f6b8-49af-92ce-e009bab0b227",
+            mode: "auto",
+            "data-pos-x": "50",
+            "data-pos-y": "50",
+          } as React.HTMLAttributes<HTMLScriptElement>)}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
