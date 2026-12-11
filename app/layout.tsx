@@ -1,3 +1,4 @@
+
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -23,16 +24,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://divanshu.doctunes.io"),
+
   title: {
     default: "Marvel × DC Multiverse — Official Collaboration Platform",
     template: "%s | Marvel × DC Multiverse",
   },
+
   description:
     "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
+
   applicationName: "Marvel × DC Multiverse",
-  authors: [{ name: "Multiverse Initiative", url: "https://divanshu.doctunes.io" }],
+  authors: [
+    {
+      name: "Multiverse Initiative",
+      url: "https://divanshu.doctunes.io",
+    },
+  ],
   creator: "Marvel × DC",
   publisher: "Marvel × DC",
+
   keywords: [
     "marvel dc collab",
     "batman reading guide",
@@ -42,26 +52,30 @@ export const metadata: Metadata = {
     "developer platform",
     "sitemap xml",
   ],
+
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
+      "en-GB": "https://divanshu.doctunes.io/en-gb/",
+      pa: "https://divanshu.doctunes.io/pa/",
       hi: "https://divanshu.doctunes.io/hi/",
       fr: "https://divanshu.doctunes.io/fr/",
-      ru: "https://divanshu.doctunes.io/ru/",
-      sl: "https://divanshu.doctunes.io/sl/",
+      ps: "https://divanshu.doctunes.io/ps/",
     },
   },
+
   openGraph: {
     type: "website",
     locale: "en_US",
-    alternateLocale: ["hi_IN", "fr_FR", "ru_RU", "sl_SI"],
+    alternateLocale: ["en_GB", "pa_IN", "hi_IN", "fr_FR", "ps_AF"],
     url: "https://divanshu.doctunes.io/",
     siteName: "Marvel × DC Multiverse",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
     description:
       "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
   },
+
   twitter: {
     card: "summary_large_image",
     title: "Marvel × DC Multiverse — Official Collaboration Platform",
@@ -69,6 +83,7 @@ export const metadata: Metadata = {
       "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
     creator: "@marvel_dc",
   },
+
   robots: {
     index: true,
     follow: true,
@@ -80,6 +95,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
@@ -100,7 +116,7 @@ const jsonLd = {
       name: "Marvel × DC Multiverse Starter Kit",
       description:
         "Official Marvel & DC Multiverse 100% static documentation starter kit.",
-      inLanguage: ["en", "hi", "fr", "ru", "sl"],
+      inLanguage: ["en", "en-GB", "pa", "hi", "fr", "ps"],
     },
     {
       "@type": "SoftwareApplication",
@@ -123,30 +139,75 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} light h-full`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${jetbrainsMono.variable} light h-full`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Favicon */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/ru/" hrefLang="ru" rel="alternate" />
-        <link href="https://divanshu.doctunes.io/sl/" hrefLang="sl" rel="alternate" />
+
+        {/* Hreflang Language Alternatives */}
+        <link
+          href="https://divanshu.doctunes.io/"
+          hrefLang="x-default"
+          rel="alternate"
+        />
+
+        <link
+          href="https://divanshu.doctunes.io/en-gb/"
+          hrefLang="en-gb"
+          rel="alternate"
+        />
+
+        <link
+          href="https://divanshu.doctunes.io/pa/"
+          hrefLang="pa"
+          rel="alternate"
+        />
+
+        <link
+          href="https://divanshu.doctunes.io/hi/"
+          hrefLang="hi"
+          rel="alternate"
+        />
+
+        <link
+          href="https://divanshu.doctunes.io/fr/"
+          hrefLang="fr"
+          rel="alternate"
+        />
+
+        <link
+          href="https://divanshu.doctunes.io/ps/"
+          hrefLang="ps"
+          rel="alternate"
+        />
+
+        {/* Multilingual Live Translation Script */}
         <script
           src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key": "d015bf67-f6b8-49af-92ce-e009bab0b227",
+            "translation-live-api-key":
+              "44d9060d-7dad-4089-a251-99f48cd39696",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
           } as React.HTMLAttributes<HTMLScriptElement>)}
         />
+
+        {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd),
+          }}
         />
       </head>
+
       <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors">
         <ThemeProvider>
           <Navbar />
