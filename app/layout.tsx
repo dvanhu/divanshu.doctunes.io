@@ -1,5 +1,4 @@
 
-import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -148,6 +147,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Favicon */}
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
         {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
@@ -155,16 +157,13 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd),
           }}
         />
-      </head>
 
-      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors">
-
-        {/* WebTranslate Integration - Single Script */}
-        <Script
-          id="webtranslate-script"
+        {/* WebTranslate Integration */}
+        {/* Script must remain inside HEAD */}
+        <script
           src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
-          strategy="beforeInteractive"
           crossOrigin="anonymous"
+          defer
           {...({
             "translation-live-api-key":
               "44d9060d-7dad-4089-a251-99f48cd39696",
@@ -173,13 +172,16 @@ export default function RootLayout({
             "data-pos-y": "50",
           } as React.HTMLAttributes<HTMLScriptElement>)}
         />
+      </head>
 
+      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors">
         <ThemeProvider>
           <Navbar />
+
           <main className="flex-grow">{children}</main>
+
           <Footer />
         </ThemeProvider>
-
       </body>
     </html>
   );
