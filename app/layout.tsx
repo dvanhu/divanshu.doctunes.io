@@ -1,4 +1,5 @@
 
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -34,12 +35,14 @@ export const metadata: Metadata = {
     "Official Marvel Studios & DC Entertainment Multiverse static documentation platform. 20 pre-rendered static pages, superhero archives, and comic reading guides.",
 
   applicationName: "Marvel × DC Multiverse",
+
   authors: [
     {
       name: "Multiverse Initiative",
       url: "https://divanshu.doctunes.io",
     },
   ],
+
   creator: "Marvel × DC",
   publisher: "Marvel × DC",
 
@@ -145,60 +148,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Favicon */}
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-
-        {/* Hreflang Language Alternatives */}
-        <link
-          href="https://divanshu.doctunes.io/"
-          hrefLang="x-default"
-          rel="alternate"
-        />
-
-        <link
-          href="https://divanshu.doctunes.io/en-gb/"
-          hrefLang="en-gb"
-          rel="alternate"
-        />
-
-        <link
-          href="https://divanshu.doctunes.io/pa/"
-          hrefLang="pa"
-          rel="alternate"
-        />
-
-        <link
-          href="https://divanshu.doctunes.io/hi/"
-          hrefLang="hi"
-          rel="alternate"
-        />
-
-        <link
-          href="https://divanshu.doctunes.io/fr/"
-          hrefLang="fr"
-          rel="alternate"
-        />
-
-        <link
-          href="https://divanshu.doctunes.io/ps/"
-          hrefLang="ps"
-          rel="alternate"
-        />
-
-        {/* Multilingual Live Translation Script */}
-        <script
-          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
-          crossOrigin="anonymous"
-          defer
-          {...({
-            "translation-live-api-key":
-              "44d9060d-7dad-4089-a251-99f48cd39696",
-            mode: "auto",
-            "data-pos-x": "50",
-            "data-pos-y": "50",
-          } as React.HTMLAttributes<HTMLScriptElement>)}
-        />
-
         {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
@@ -209,11 +158,28 @@ export default function RootLayout({
       </head>
 
       <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-red-500 selection:text-white transition-colors">
+
+        {/* WebTranslate Integration - Single Script */}
+        <Script
+          id="webtranslate-script"
+          src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
+          strategy="beforeInteractive"
+          crossOrigin="anonymous"
+          {...({
+            "translation-live-api-key":
+              "44d9060d-7dad-4089-a251-99f48cd39696",
+            mode: "auto",
+            "data-pos-x": "50",
+            "data-pos-y": "50",
+          } as React.HTMLAttributes<HTMLScriptElement>)}
+        />
+
         <ThemeProvider>
           <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />
         </ThemeProvider>
+
       </body>
     </html>
   );
