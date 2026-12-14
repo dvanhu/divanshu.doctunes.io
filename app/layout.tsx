@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     canonical: "https://divanshu.doctunes.io/",
     languages: {
       "x-default": "https://divanshu.doctunes.io/",
-      "en-GB": "https://divanshu.doctunes.io/en-gb/",
+      "en-gb": "https://divanshu.doctunes.io/en-gb/",
       pa: "https://divanshu.doctunes.io/pa/",
       hi: "https://divanshu.doctunes.io/hi/",
       fr: "https://divanshu.doctunes.io/fr/",
@@ -149,7 +149,6 @@ export default function RootLayout({
       <head>
         {/* Favicon */}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-
         {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
@@ -165,8 +164,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
           defer
           {...({
-            "translation-live-api-key":
-              "44d9060d-7dad-4089-a251-99f48cd39696",
+            "translation-live-api-key": "44d9060d-7dad-4089-a251-99f48cd39696",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
