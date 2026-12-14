@@ -57,14 +57,6 @@ export const metadata: Metadata = {
 
   alternates: {
     canonical: "https://divanshu.doctunes.io/",
-    languages: {
-      "x-default": "https://divanshu.doctunes.io/",
-      "en-gb": "https://divanshu.doctunes.io/en-gb/",
-      pa: "https://divanshu.doctunes.io/pa/",
-      hi: "https://divanshu.doctunes.io/hi/",
-      fr: "https://divanshu.doctunes.io/fr/",
-      ps: "https://divanshu.doctunes.io/ps/",
-    },
   },
 
   openGraph: {
@@ -147,28 +139,28 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Favicon */}
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        {/* Structured Data / JSON-LD */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd),
           }}
         />
-
-        {/* WebTranslate Integration */}
-        {/* Script must remain inside HEAD */}
+        <link href="https://divanshu.doctunes.io/" hrefLang="x-default" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/en-gb/" hrefLang="en-gb" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/pa/" hrefLang="pa" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/hi/" hrefLang="hi" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/fr/" hrefLang="fr" rel="alternate" />
+        <link href="https://divanshu.doctunes.io/ps/" hrefLang="ps" rel="alternate" />
         <script
           src="https://script-cdn.multilingual-live.com/media-seo/seo-scripts/white_label/page_translation_whitelabel.js"
-          crossOrigin="anonymous"
-          defer
           {...({
             "translation-live-api-key": "44d9060d-7dad-4089-a251-99f48cd39696",
             mode: "auto",
             "data-pos-x": "50",
             "data-pos-y": "50",
           } as React.HTMLAttributes<HTMLScriptElement>)}
+          crossOrigin="anonymous"
+          defer
         />
       </head>
 
